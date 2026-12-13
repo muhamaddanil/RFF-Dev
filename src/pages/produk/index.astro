@@ -4,10 +4,12 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import Icon from '../../components/Icon.astro';
 import { getProducts, productUrl } from '../../lib/content';
-import { seo, settings } from '../../lib/site';
+import { seo, pages, labels } from '../../lib/site';
+import { paragraphs } from '../../lib/format';
 import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
 
 const products = await getProducts();
+const k = pages.katalog;
 const site = Astro.site!;
 const schemas = [
   breadcrumbSchema([
@@ -26,27 +28,26 @@ const schemas = [
         <ol class="flex items-center gap-1.5">
           <li><a href="/" class="hover:text-primary">Beranda</a></li>
           <li aria-hidden="true"><Icon name="chevron-right" size={14} /></li>
-          <li aria-current="page" class="font-medium text-ink">Produk</li>
+          <li aria-current="page" class="font-medium text-ink">{labels.navProduk}</li>
         </ol>
       </nav>
-      <h1 class="max-w-3xl text-4xl leading-tight font-bold sm:text-5xl">Harga Ayam Kampung Kendari &amp; Produk {settings.shortName}</h1>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-        Ayam kampung hidup, ayam kampung potong bersih, ayam masak parende, telur ayam kampung dan madu langsung dari peternakan keluarga kami di
-        Lepo-Lepo, {settings.address.city}. Pilih produk, lalu pesan lewat WhatsApp.
-      </p>
+      <h1 class="max-w-3xl text-4xl leading-tight font-bold sm:text-5xl">{k.title}</h1>
+      {paragraphs(k.intro).map((p) => <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{p}</p>)}
     </div>
   </section>
 
   <section class="section pt-10 sm:pt-12" aria-label="Daftar produk">
     <div class="container-x">
       <ProductGrid products={products} headingLevel="h2" />
-      <div class="mt-14 flex flex-col items-center gap-4 rounded-card-lg border border-line bg-surface p-8 text-center shadow-soft">
-        <h2 class="text-2xl font-bold">Butuh dalam jumlah banyak?</h2>
-        <p class="max-w-xl text-muted">
-          Untuk acara, aqiqah, atau kebutuhan warung makan, hubungi kami lebih awal agar stok ayam kampung bisa kami siapkan.
-        </p>
-        <WhatsAppButton label="Konsultasi via WhatsApp" />
-      </div>
+      {
+        k.bulkTitle && (
+          <div class="mt-14 flex flex-col items-center gap-4 rounded-card-lg border border-line bg-surface p-8 text-center shadow-soft">
+            <h2 class="text-2xl font-bold">{k.bulkTitle}</h2>
+            {k.bulkText && <p class="max-w-xl text-muted">{k.bulkText}</p>}
+            <WhatsAppButton label={k.bulkButton} />
+          </div>
+        )
+      }
     </div>
   </section>
 </BaseLayout>

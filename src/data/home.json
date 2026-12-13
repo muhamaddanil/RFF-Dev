@@ -20,17 +20,22 @@
         "value": "Antar",
         "label": "Se-Kota Kendari"
       }
-    ]
+    ],
+    "floatingTitle": "Siap antar"
   },
   "keunggulan": {
+    "eyebrow": "Keunggulan",
     "title": "Kenapa Pilih Ayam Kampung RFF?",
     "subtitle": "Kualitas yang kami jaga sendiri, dari kandang sampai ke dapur Anda."
   },
   "produk": {
+    "eyebrow": "Produk & Harga",
     "title": "Produk Unggulan Kami",
-    "subtitle": "Harga jujur, kualitas terjaga. Klik tombol WhatsApp untuk langsung memesan."
+    "subtitle": "Harga jujur, kualitas terjaga. Klik tombol WhatsApp untuk langsung memesan.",
+    "allButton": "Lihat semua produk"
   },
   "tentang": {
+    "eyebrow": "Tentang Kami",
     "title": "Tentang RFF – Radhwa Family Farm",
     "body": "RFF – Radhwa Family Farm adalah peternakan ayam kampung milik keluarga di Jln. Pelita, Tawang Alun, Lepo-Lepo, Kendari. Berawal dari kebiasaan memelihara ayam di halaman rumah, kini kami menyediakan ayam kampung asli untuk keluarga, warung makan, dan acara di seluruh Kota Kendari.\n\nAyam kami dibesarkan dengan cara alami: diumbar di lahan terbuka, diberi pakan pilihan, dan dirawat setiap hari oleh keluarga kami sendiri. Hasilnya daging yang padat, gurih, dan sehat — rasa ayam kampung yang sesungguhnya.\n\nSelain ayam hidup dan ayam potong bersih, kami juga menyediakan ayam masak parende khas Sulawesi Tenggara, telur ayam kampung, dan madu asli.",
     "image": "/src/assets/uploads/tentang.jpg",
@@ -39,9 +44,11 @@
       "Usaha keluarga, dirawat langsung oleh pemilik",
       "Lahan umbaran terbuka, pakan pilihan",
       "Melayani rumah tangga, warung makan & acara"
-    ]
+    ],
+    "badgeText": "Usaha keluarga"
   },
   "caraPesan": {
+    "eyebrow": "Cara Pesan",
     "title": "Cara Pesan Mudah",
     "subtitle": "Tidak perlu daftar akun, tidak perlu transfer di website. Semua lewat WhatsApp.",
     "steps": [
@@ -57,22 +64,33 @@
         "title": "Terima Pesanan",
         "text": "Kami siapkan pesanan Anda dan antar ke rumah, atau ambil langsung di peternakan."
       }
-    ]
+    ],
+    "button": "Mulai Pesan Sekarang"
   },
   "testimoni": {
+    "eyebrow": "Testimoni",
     "title": "Kata Pelanggan Kami",
     "subtitle": "Terima kasih atas kepercayaan warga Kendari kepada RFF."
   },
   "galeri": {
+    "eyebrow": "Galeri",
     "title": "Galeri Peternakan",
     "subtitle": "Intip suasana peternakan ayam kampung RFF di Lepo-Lepo."
   },
   "faq": {
+    "eyebrow": "FAQ",
     "title": "Pertanyaan yang Sering Diajukan",
-    "subtitle": "Belum menemukan jawaban? Tanyakan langsung lewat WhatsApp."
+    "subtitle": "Belum menemukan jawaban? Tanyakan langsung lewat WhatsApp.",
+    "button": "Tanya Lewat WhatsApp"
   },
   "lokasi": {
+    "eyebrow": "Lokasi",
     "title": "Lokasi & Jam Buka",
-    "subtitle": "Silakan datang langsung ke peternakan atau pesan antar ke rumah."
+    "subtitle": "Silakan datang langsung ke peternakan atau pesan antar ke rumah.",
+    "addressTitle": "Alamat Peternakan",
+    "hoursTitle": "Jam Operasional",
+    "phoneTitle": "WhatsApp / Telepon",
+    "waButton": "Chat WhatsApp",
+    "mapButton": "Petunjuk Arah"
   }
 }

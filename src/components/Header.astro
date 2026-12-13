@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { isSectionEnabled } from '../lib/site';
+import { isSectionEnabled, labels } from '../lib/site';
 import { generalWaLink } from '../lib/whatsapp';
 import { getTestimonials, getFaqs } from '../lib/content';
 
@@ -10,11 +10,11 @@ const hasFaqs = (await getFaqs()).length > 0;
 
 const path = Astro.url.pathname;
 const links = [
-  { href: '/produk/', label: 'Produk', show: true },
-  { href: '/#tentang', label: 'Tentang', show: isSectionEnabled('tentang') },
-  { href: '/#testimoni', label: 'Testimoni', show: isSectionEnabled('testimoni') && hasTestimonials },
-  { href: '/#faq', label: 'FAQ', show: isSectionEnabled('faq') && hasFaqs },
-  { href: isSectionEnabled('lokasi') ? '/#lokasi' : '#kontak', label: 'Kontak', show: true },
+  { href: '/produk/', label: labels.navProduk, show: true },
+  { href: '/#tentang', label: labels.navTentang, show: isSectionEnabled('tentang') },
+  { href: '/#testimoni', label: labels.navTestimoni, show: isSectionEnabled('testimoni') && hasTestimonials },
+  { href: '/#faq', label: labels.navFaq, show: isSectionEnabled('faq') && hasFaqs },
+  { href: isSectionEnabled('lokasi') ? '/#lokasi' : '#kontak', label: labels.navKontak, show: true },
 ].filter((l) => l.show);
 const isActive = (href: string) => href === '/produk/' && path.startsWith('/produk');
 ---
@@ -49,7 +49,7 @@ const isActive = (href: string) => href === '/produk/' && path.startsWith('/prod
     <div class="flex items-center gap-2">
       <a href={generalWaLink()} target="_blank" rel="noopener" class="btn btn-primary hidden px-4 py-2.5 sm:inline-flex" data-wa="header">
         <Icon name="whatsapp" size={20} />
-        <span>Pesan via WA</span>
+        <span>{labels.headerWa}</span>
       </a>
       <button
         type="button"
@@ -79,7 +79,7 @@ const isActive = (href: string) => href === '/produk/' && path.startsWith('/prod
       }
       <li class="pt-2">
         <a href={generalWaLink()} target="_blank" rel="noopener" class="btn btn-primary w-full" data-wa="menu">
-          <Icon name="whatsapp" size={20} /> Pesan via WhatsApp
+          <Icon name="whatsapp" size={20} /> {labels.orderWa}
         </a>
       </li>
     </ul>

@@ -3,7 +3,8 @@
 Website landing page & katalog ayam kampung **RFF – Radhwa Family Farm**, Lepo-Lepo, Kendari.
 
 - **Astro 7** (static site) + **Tailwind CSS v4** + TypeScript
-- **Sveltia CMS** di `/admin` — semua konten berupa file JSON/Markdown di repo ini (tanpa database)
+- **Panel admin sendiri** di `/admin` — login username + password, semua konten & teks bisa diedit.
+  Konten tetap berupa file JSON/Markdown di repo ini (tanpa database).
 - Hosting **Cloudflare Pages** (gratis), auto-deploy setiap ada perubahan dari admin
 - Tidak ada keranjang/checkout: semua pesanan lewat **WhatsApp**
 
@@ -24,9 +25,11 @@ npm run preview    # menjalankan hasil build secara lokal
 npm run check      # cek tipe TypeScript & Astro (opsional)
 ```
 
-Admin lokal: jalankan `npm run dev`, buka `http://localhost:4321/admin/`, pilih
-**"Work with Local Repository"** lalu pilih folder proyek ini (butuh Chrome/Edge).
-Perubahan langsung tersimpan ke file lokal, tanpa login GitHub.
+**Admin lokal** (tanpa Cloudflare, perubahan langsung ditulis ke file proyek):
+```bash
+cp .dev.vars.example .dev.vars   # isi SESSION_SECRET & ADMIN_USERS (npm run admin:user)
+npm run build && npm run admin:dev   # http://localhost:8788/admin/
+```
 
 Gambar contoh (ilustrasi bertanda "Foto contoh") dibuat dengan
 `node scripts/generate-placeholders.mjs` — ganti dengan foto asli lewat admin.
@@ -57,9 +60,14 @@ src/
     index.astro          beranda (section dirender sesuai sections.json)
     produk/index.astro   katalog + filter kategori
     produk/[slug].astro  halaman detail per produk
+    admin/index.astro    panel admin (antarmuka di src/admin/*.ts)
     404.astro  robots.txt.ts  favicon.ico.ts  icon-[size].png.ts  site.webmanifest.ts
+  admin/                 panel admin: form otomatis (schema.ts = daftar menu & kolom isian)
+  data/pages.json        teks katalog, detail produk, 404, footer, label tombol
+functions/api/[[path]].js  server admin (Cloudflare Pages Functions): login, baca/tulis konten ke GitHub
+scripts/admin-user.mjs     membuat akun admin (hash password)
+scripts/admin-dev.mjs      menjalankan admin secara lokal
 public/
-  admin/index.html  admin/config.yml     Sveltia CMS
   _headers  _redirects                  header keamanan/cache & redirect (Cloudflare/Netlify)
 ```
 
@@ -71,7 +79,7 @@ Jika ada isian yang salah (mis. warna bukan HEX), build gagal dengan pesan jelas
 ### Catatan teknis
 - **Foto disimpan di `src/assets/uploads/`**, bukan `public/uploads/`, agar bisa diproses
   `astro:assets` (AVIF/WebP, beberapa ukuran, width/height eksplisit, lazy-load).
-  Sveltia juga mengompres foto ke WebP maks. 1920 px sebelum diunggah. Path lama
+  Panel admin juga mengompres foto ke WebP maks. 1920 px di browser sebelum diunggah. Path lama
   `/uploads/…` tetap dikenali.
 - **Font** di-self-host dari Fontsource; hanya font yang dipilih admin (subset latin)
   yang dimuat dan di-preload.
@@ -102,39 +110,43 @@ git push -u origin main
    - Build output directory: `dist`
    - Environment variables: `NODE_VERSION` = `22` (dan opsional `SITE_URL` = `https://domain-anda`)
 3. **Save and Deploy**. Branch produksi: `main` (auto-deploy setiap commit, termasuk dari admin).
-4. Website tayang di `https://NAMA-PROYEK.pages.dev`. Masukkan alamat ini ke admin →
-   *Pengaturan Umum → Alamat Website* (atau `siteUrl` di `src/data/settings.json`) dan
-   ke `site_url` di `public/admin/config.yml`.
+4. Website tayang di `https://NAMA-PROYEK.pages.dev`. Masukkan alamat ini ke `siteUrl` di
+   `src/data/settings.json` (atau variabel `SITE_URL`).
 
-### 3.2b Alternatif: Cloudflare Workers (static assets) — cadangan, saat ini memakai Pages
-Jika proyek dibuat lewat **Workers & Pages → Create → Import repository** (mode Worker),
-file `wrangler.jsonc` di repo membuat Cloudflare mengunggah `dist/` sebagai situs statis
-(tanpa adapter). Nama di `wrangler.jsonc` (`radhwa-farm`) **harus sama** dengan nama Worker
-di dashboard. Pengaturan: Build command boleh kosong (wrangler menjalankan `npm run build`
-sendiri), Deploy command `npx wrangler deploy`, variabel `NODE_VERSION=22`.
-Alamatnya `https://radhwa-farm.<subdomain-akun>.workers.dev`.
+### 3.3 Panel admin (login username + password)
+Panel admin berjalan di Cloudflare Pages Functions (`functions/api/`). Saat menyimpan, server
+menulis commit ke GitHub memakai token rahasia milik website → Cloudflare membangun ulang situs.
+Pengelola **tidak perlu akun GitHub**.
 
-### 3.3 Autentikasi admin (GitHub OAuth + Cloudflare Worker)
-1. **Deploy Worker** `sveltia-cms-auth`: buka <https://github.com/sveltia/sveltia-cms-auth>,
-   klik **Deploy to Cloudflare Workers**. Catat URL-nya, mis.
-   `https://sveltia-cms-auth.NAMA_AKUN.workers.dev`.
-2. **Buat GitHub OAuth App**: GitHub → Settings → Developer settings → OAuth Apps → New:
-   - Homepage URL: `https://domain-anda` (atau `*.pages.dev`)
-   - Authorization callback URL: `https://sveltia-cms-auth.NAMA_AKUN.workers.dev/callback`
-   - Salin **Client ID**, buat & salin **Client Secret**.
-3. Di Cloudflare → Worker tersebut → **Settings → Variables and Secrets**:
-   - `GITHUB_CLIENT_ID` = Client ID
-   - `GITHUB_CLIENT_SECRET` = Client Secret (tipe *Secret*)
-   - `ALLOWED_DOMAINS` = `domain-anda, NAMA-PROYEK.pages.dev`
-4. Edit `public/admin/config.yml`:
-   ```yaml
-   backend:
-     repo: NAMA_AKUN/NAMA_REPO
-     base_url: https://sveltia-cms-auth.NAMA_AKUN.workers.dev
-   ```
-5. Tambahkan pengelola (mis. Pak Sirjon) sebagai **collaborator** repo
-   (GitHub → repo → Settings → Collaborators). Ia cukup punya akun GitHub gratis.
-6. Buka `https://domain-anda/admin/` → **Sign In with GitHub**.
+Isi 3 secret di Cloudflare → Workers & Pages → proyek → **Settings → Variables and Secrets**
+(tipe *Secret*, environment *Production*):
+
+| Nama | Isi |
+|---|---|
+| `SESSION_SECRET` | teks acak ≥ 32 karakter (sudah dipasang) |
+| `ADMIN_USERS` | hasil `npm run admin:user` — satu akun per baris / dipisah `;` |
+| `GITHUB_TOKEN` | fine-grained token GitHub (lihat di bawah) |
+
+Opsional: `GITHUB_REPO` (default `muhamaddanil/RFF-Dev`), `GITHUB_BRANCH` (default `main`).
+
+**Membuat `GITHUB_TOKEN`:** GitHub → Settings → Developer settings → **Fine-grained tokens** →
+Generate new token → *Repository access: Only select repositories* → `RFF-Dev` →
+*Permissions*: **Contents: Read and write** (opsional **Deployments: Read** dan **Commit statuses: Read**
+untuk status "website sedang diperbarui") → masa berlaku maks. 1 tahun (catat tanggalnya
+untuk diperbarui).
+
+**Menambah / menghapus akun admin:** jalankan `npm run admin:user` (atau
+`npm run admin:user -- --cloudflare` untuk langsung memasang), lalu gabungkan dengan baris akun
+lama di secret `ADMIN_USERS`. Menghapus baris = akun langsung tidak bisa masuk.
+Ganti password = buat baris baru untuk username yang sama, ganti baris lamanya.
+
+Setelah mengubah secret, lakukan **Retry deployment** (atau push commit baru) agar berlaku.
+
+**Keamanan:** password di-hash PBKDF2-SHA256 (100.000 iterasi), sesi berupa cookie
+`HttpOnly; Secure; SameSite=Strict` bertanda tangan HMAC (7 hari), proteksi CSRF (cek Origin +
+wajib JSON), pembatasan percobaan login, dan server hanya boleh menulis ke `src/content/`,
+`src/data/`, `src/assets/uploads/`. Untuk domain sendiri, tambahkan juga aturan
+*Rate limiting* Cloudflare untuk `/api/login` (paket gratis menyediakan 1 aturan).
 
 ### 3.4 Domain sendiri (mis. `radhwafarm.my.id`)
 1. Cloudflare Pages → proyek → **Custom domains → Set up a domain** → masukkan domain
@@ -142,13 +154,12 @@ Alamatnya `https://radhwa-farm.<subdomain-akun>.workers.dev`.
 2. Pilih satu alamat kanonik (disarankan tanpa `www`). Buat redirect:
    Cloudflare → domain → **Rules → Redirect Rules → template "Redirect from WWW to root"**
    (301, pertahankan path & query).
-3. Perbarui `siteUrl` (admin), `site_url`/`display_url` di `config.yml`,
-   Homepage OAuth App, dan `ALLOWED_DOMAINS` Worker.
+3. Perbarui `siteUrl` di `src/data/settings.json` (atau variabel `SITE_URL`).
 
 ### 3.5 Header keamanan & cache
 Sudah disiapkan di `public/_headers`: HSTS, X-Content-Type-Options, Referrer-Policy,
 Permissions-Policy, CSP (mengizinkan embed Google Maps & Cloudflare Web Analytics),
-CSP terpisah untuk `/admin` (unpkg, GitHub API, Worker), `noindex` untuk admin, dan
+`noindex` + tanpa cache untuk `/admin`, dan
 cache 1 tahun untuk aset ber-hash di `/_astro/`. Cek dengan <https://securityheaders.com>.
 
 ### 3.6 Google Search Console
@@ -182,7 +193,7 @@ di admin → SEO → *Token Cloudflare Web Analytics*.
 - [ ] [Rich Results Test](https://search.google.com/test/rich-results): beranda (LocalBusiness/Store, FAQ),
       halaman produk (Product, Breadcrumb)
 - [ ] Uji **semua tombol WhatsApp** di HP (kartu produk, detail, header, hero, footer, tombol melayang)
-- [ ] Uji alur admin: ubah harga → Publish → tunggu 1–3 menit → harga di website berubah
+- [ ] Uji alur admin: login → ubah harga → Simpan → tunggu 1–3 menit → harga di website berubah
 - [ ] Bagikan link di WhatsApp → preview gambar & judul muncul
 - [ ] `https://domain-anda/robots.txt`, `/sitemap-index.xml`, dan halaman 404 tampil benar
 

@@ -1,0 +1,66 @@
+{
+  "labels": {
+    "orderWa": "Pesan via WhatsApp",
+    "askStock": "Tanya Ketersediaan",
+    "headerWa": "Pesan via WA",
+    "askPrice": "Tanya harga",
+    "chatWa": "Chat WhatsApp",
+    "navProduk": "Produk",
+    "navTentang": "Tentang",
+    "navTestimoni": "Testimoni",
+    "navFaq": "FAQ",
+    "navKontak": "Kontak",
+    "filterAll": "Semua",
+    "emptyCategory": "Belum ada produk di kategori ini."
+  },
+  "katalog": {
+    "title": "Harga Ayam Kampung Kendari & Produk RFF",
+    "intro": "Ayam kampung hidup, ayam kampung potong bersih, ayam masak parende, telur ayam kampung dan madu langsung dari peternakan keluarga kami di Lepo-Lepo, Kendari. Pilih produk, lalu pesan lewat WhatsApp.",
+    "bulkTitle": "Butuh dalam jumlah banyak?",
+    "bulkText": "Untuk acara, aqiqah, atau kebutuhan warung makan, hubungi kami lebih awal agar stok ayam kampung bisa kami siapkan.",
+    "bulkButton": "Konsultasi via WhatsApp"
+  },
+  "produk": {
+    "priceNote": "Harga dapat berubah sewaktu-waktu. Konfirmasi harga & ketersediaan lewat WhatsApp.",
+    "backButton": "Produk lain",
+    "descTitle": "Tentang {produk}",
+    "relatedTitle": "Produk Lain dari RFF",
+    "features": [
+      {
+        "ikon": "truk",
+        "teks": "Antar se-Kendari"
+      },
+      {
+        "ikon": "ayam",
+        "teks": "Ayam kampung asli"
+      },
+      {
+        "ikon": "perisai",
+        "teks": "Halal & higienis"
+      },
+      {
+        "ikon": "chat",
+        "teks": "Pesan mudah via WA"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Waduh, ayamnya kabur!",
+    "text": "Halaman yang Anda cari tidak ditemukan atau sudah dipindahkan. Silakan kembali ke beranda, lihat katalog produk, atau tanyakan langsung lewat WhatsApp.",
+    "homeButton": "Kembali ke Beranda",
+    "catalogButton": "Lihat Produk",
+    "waButton": "Chat WhatsApp"
+  },
+  "footer": {
+    "contactTitle": "Kontak",
+    "hoursTitle": "Jam Buka",
+    "menuTitle": "Menu",
+    "linkHome": "Beranda",
+    "linkCatalog": "Katalog Produk",
+    "linkHowTo": "Cara Pesan",
+    "linkFaq": "FAQ",
+    "linkLocation": "Lokasi",
+    "copyright": "Hak cipta dilindungi.",
+    "bottomText": "Peternakan ayam kampung di Kendari, Sulawesi Tenggara."
+  }
+}

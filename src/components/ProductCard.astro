@@ -4,6 +4,7 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import Icon from './Icon.astro';
 import { priceLabel } from '../lib/format';
 import { productUrl, type Produk } from '../lib/content';
+import { labels } from '../lib/site';
 
 interface Props {
   product: Produk;
@@ -13,7 +14,7 @@ interface Props {
 const { product, headingLevel = 'h3', priority = false } = Astro.props;
 const d = product.data;
 const url = productUrl(product);
-const price = priceLabel(d.harga, d.satuan, d.labelHarga);
+const price = priceLabel(d.harga, d.satuan, d.labelHarga, labels.askPrice);
 const Heading = headingLevel;
 const statusStyle = {
   Tersedia: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',

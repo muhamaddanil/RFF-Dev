@@ -1,178 +1,175 @@
 # Panduan Admin Website RFF – Radhwa Family Farm
 
-Panduan ini untuk pengelola website (mis. Pak Sirjon). Tidak perlu keahlian komputer —
-cukup ikuti langkahnya satu per satu.
+Panduan ini untuk pengelola website (mis. Pak Sirjon). Tidak perlu keahlian komputer
+dan **tidak perlu akun GitHub** — cukup username & password dari pembuat website.
 
 ---
 
-## 1. Masuk ke halaman admin
+## 1. Masuk ke panel admin
 
 1. Buka browser (Chrome disarankan) di HP atau laptop.
-2. Ketik alamat: **`https://ALAMAT-WEBSITE/admin/`** (contoh: `https://radhwafarm.my.id/admin/`).
-3. Tekan **Sign In with GitHub**.
-4. Masukkan email & kata sandi akun GitHub Anda, lalu tekan **Authorize** (hanya pertama kali).
-5. Anda masuk ke dasbor admin. Di sebelah kiri ada menu:
-   - ⚙️ **Pengaturan** — nomor WA, alamat, warna tema, SEO, teks beranda
-   - 🐔 **Produk** — daftar produk & harga
-   - 💬 **Testimoni**, ❓ **FAQ**, 🖼️ **Galeri**, ⭐ **Keunggulan**
+2. Ketik alamat: **`https://radhwa-farm.pages.dev/admin/`**
+3. Isi **Username** dan **Password**, lalu tekan **Masuk**.
+   Tekan ikon 👁 di kolom password untuk melihat yang Anda ketik.
+4. Anda tetap masuk selama **7 hari** di perangkat itu. Setelahnya diminta masuk lagi.
 
-> Belum bisa masuk? Pastikan akun GitHub Anda sudah diundang sebagai *collaborator*
-> oleh pembuat website, dan undangannya sudah Anda terima (cek email dari GitHub).
+> Salah password 5 kali → harus menunggu 15 menit. Lupa password? Hubungi pembuat website
+> untuk dibuatkan password baru.
 
----
-
-## 2. Mengubah harga produk
-
-Contoh: harga *Ayam Jantan Dipotong & Dikerja Salah* naik menjadi Rp125.000.
-
-1. Klik **🐔 Produk**.
-2. Klik **Ayam Jantan Dipotong & Dikerja Salah**.
-3. Pada kolom **Harga**, hapus angka lama lalu ketik **`125000`**
-   (angka saja — tanpa "Rp", tanpa titik).
-4. Tekan tombol **Save / Simpan** di kanan atas.
-5. Tunggu **1–3 menit**, lalu buka website dan *refresh*. Harga baru sudah tampil,
-   termasuk di pesan WhatsApp otomatis.
-
-**Stok habis?** Ubah **Status Stok** menjadi **Habis**. Tombol di website otomatis
-berubah menjadi **"Tanya Ketersediaan"**. Jika stok sedikit, pilih **Stok Terbatas**.
+Untuk keluar (mis. memakai HP orang lain), tekan **Keluar** di bagian bawah menu.
 
 ---
 
-## 3. Menambah produk baru
+## 2. Mengenal tampilan
 
-1. Klik **🐔 Produk** → tombol **New / Baru**.
-2. Isi kolom-kolom berikut:
+Di HP, tekan tombol **☰** di kiri atas untuk membuka menu.
 
-| Kolom | Contoh isian | Keterangan |
-|---|---|---|
-| Nama Produk | Ayam Kampung Bakar | Nama yang tampil di website |
-| Slug | `ayam-kampung-bakar` | Huruf kecil & tanda minus. Menjadi alamat `/produk/ayam-kampung-bakar/`. **Jangan diubah** setelah tayang |
-| Kategori | Olahan | Ayam Hidup / Ayam Potong / Olahan / Lainnya |
-| Harga | `135000` | Angka saja. Kosongkan → tampil "Tanya harga" |
-| Satuan | ekor | ekor / botol / butir / rak / kg / … |
-| Label Harga | mulai dari | Opsional |
-| Deskripsi Singkat | Ayam kampung bakar bumbu… | 1–2 kalimat |
-| Foto Utama | (unggah foto) | Lihat tips foto di bawah |
-| Status Stok | Tersedia | |
-| Tampilkan di Beranda | ✅ | Muncul di bagian "Produk Unggulan" |
-| Urutan Tampil | 8 | Angka kecil tampil lebih dulu |
-| Deskripsi Lengkap | (tulis bebas) | Tampil di halaman detail produk |
+| Menu | Isinya |
+|---|---|
+| **Ringkasan** | Jalan pintas & jumlah produk |
+| **Produk & Harga** | Daftar produk; ubah harga, stok, foto, deskripsi; tambah/hapus produk |
+| **Keunggulan** | Poin kelebihan RFF di beranda |
+| **Testimoni** | Ulasan pelanggan (hanya yang asli) |
+| **FAQ** | Pertanyaan yang sering ditanyakan |
+| **Galeri Foto** | Foto suasana peternakan |
+| **Teks Beranda** | Semua judul, paragraf, tombol di halaman utama |
+| **Teks Halaman Lain** | Teks halaman katalog, detail produk, halaman 404, footer, label tombol & menu |
+| **Identitas & Logo** | Nama usaha, tagline, logo, ikon tab, Instagram/Facebook/TikTok |
+| **WhatsApp** | Nomor WA & isi pesan otomatis |
+| **Alamat & Jam Buka** | Alamat, titik peta, jam operasional, area antar |
+| **Warna & Font** | Warna tema, jenis huruf, sudut membulat |
+| **Susunan Beranda** | Tampilkan/sembunyikan & urutkan bagian beranda |
+| **SEO Google** | Judul & deskripsi di Google, gambar saat link dibagikan |
 
-3. Tekan **Save / Simpan**. Produk baru tayang dalam 1–3 menit.
-
-**Menghapus produk:** buka produknya → menu titik tiga / tombol **Delete** → konfirmasi.
+Di pojok kanan atas ada **status website**:
+- 🟢 **Website sudah terbaru** — semua perubahan sudah tampil
+- 🟡 **Website sedang diperbarui…** — tunggu ± 1–3 menit
+- 🔴 **Pembaruan gagal** — hubungi pembuat website (website lama tetap tampil dengan aman)
 
 ---
 
-## 4. Mengganti foto
+## 3. Mengubah harga & stok (cara tercepat)
 
-1. Buka produk (atau Pengaturan → *Teks Beranda* untuk foto hero/tentang, atau 🖼️ Galeri).
-2. Klik kolom foto → **Replace / Ganti** → pilih foto dari HP/laptop.
-3. Isi juga **Keterangan Foto (alt)** jika ada, mis. *"Ayam kampung potong bersih RFF Kendari"*
-   — membantu website muncul di Google.
-4. Tekan **Save / Simpan**.
+1. Buka **Produk & Harga**.
+2. Di setiap produk ada kolom **Harga (Rp)** dan **Stok**. Ubah langsung di situ:
+   - Harga: angka saja, mis. **`125000`** (tanpa "Rp", tanpa titik). Kosongkan → tampil "Tanya harga".
+   - Stok: **Tersedia**, **Stok Terbatas**, atau **Habis**.
+     Jika **Habis**, tombol di website otomatis menjadi **"Tanya Ketersediaan"**.
+3. Boleh ubah beberapa produk sekaligus, lalu tekan **Simpan** (kanan bawah) **sekali**.
+4. Tunggu status 🟢, lalu buka website dan *refresh*.
 
-Foto otomatis diperkecil & dikompres sebelum diunggah, lalu website membuat versi
-ringan (WebP/AVIF) agar cepat dibuka di HP. Meski begitu, sebaiknya foto **di bawah 5 MB**.
-Jika foto sangat besar, kecilkan dulu di <https://squoosh.app> atau <https://tinypng.com>.
+---
+
+## 4. Mengedit produk lengkap
+
+1. **Produk & Harga** → tekan **Edit** pada produk.
+2. Ubah isian yang perlu: nama, kategori, harga, satuan, deskripsi singkat, foto, deskripsi lengkap.
+   - **Deskripsi lengkap**: gunakan tombol **• Daftar** untuk membuat poin-poin, **B** untuk tebal.
+   - **Tampilkan di beranda**: aktifkan agar produk muncul di bagian "Produk Unggulan".
+   - **Urutan tampil**: angka kecil tampil lebih dulu.
+3. Tekan **Simpan**.
+
+Tombol **Lihat di website** membuka halaman produk tersebut.
+**Hapus** menghapus produk dari website (ada konfirmasi dulu).
+
+### Menambah produk baru
+1. **Produk & Harga** → **+ Tambah produk**.
+2. Isi minimal: **Nama produk**, **Deskripsi singkat**, **Foto utama**.
+   Alamat halaman (slug) terisi otomatis dari nama.
+3. Tekan **Simpan**. Produk baru tampil dalam ± 1–3 menit.
+
+> Kolom bertanda **\*** wajib diisi. Jika ada yang kurang, kolomnya ditandai merah.
+
+---
+
+## 5. Mengganti / menambah foto
+
+Pada kolom foto mana pun (produk, galeri, hero, logo, dll.):
+- **Unggah foto** → pilih foto dari HP/laptop (bisa langsung dari kamera HP).
+- **Pilih dari foto lama** → pakai foto yang sudah pernah diunggah.
+- **Hapus** → kosongkan foto.
+
+Foto **otomatis dikecilkan & dikompres** sebelum diunggah (biasanya jadi 100–400 KB),
+lalu website membuat versi ringan agar cepat dibuka di HP. Setelah memilih foto, tekan **Simpan**.
 
 ### Tips foto produk yang bagus 📸
 - **Cahaya alami**: foto di luar ruangan pagi/sore atau dekat jendela. Hindari lampu kuning & flash.
 - **Latar bersih**: alas kayu, daun pisang, atau kain polos. Singkirkan barang yang tidak perlu.
-- **Mendatar (landscape) 4:3**: pegang HP menyamping. Produk di tengah, sisakan ruang di pinggir.
+- **Mendatar (landscape)**: pegang HP menyamping. Produk di tengah, sisakan ruang di pinggir.
 - **Fokus & tidak goyang**: ketuk layar pada produk sebelum memotret.
 - **Jujur**: foto ayam & produk asli dari peternakan sendiri — pelanggan lebih percaya.
 - **Ayam hidup**: potret saat ayam tenang, dari samping, sejajar mata ayam.
 - **Ayam potong / parende**: wadah bersih, tambahkan hiasan sederhana (daun, jeruk nipis, cabai).
-- Ukuran ideal: minimal **1200 px** lebar (semua HP sekarang sudah cukup).
 
 ---
 
-## 5. Mengubah nomor WhatsApp & template pesan
+## 6. Mengubah nomor & pesan WhatsApp
 
-1. ⚙️ **Pengaturan** → **Pengaturan Umum**.
-2. **Nomor WhatsApp**: tulis seperti biasa, mis. `081140002003`. Website otomatis
-   mengubahnya menjadi format `wa.me/6281140002003`.
-3. **Nama Pemilik / Admin WA**: mis. `Pak Sirjon`.
-4. **Template Pesan WA**: kalimat yang otomatis terisi saat pelanggan menekan tombol.
-   Gunakan kode berikut, nanti diganti otomatis:
-   - `{produk}` → nama produk · `{harga}` → harga · `{satuan}` → ekor/botol/…
-   - `{pemilik}` → nama pemilik · `{usaha}` → nama usaha
-   - Tanda `*…*` membuat tulisan **tebal** di WhatsApp.
+1. Buka **WhatsApp**.
+2. **Nomor WhatsApp**: tulis seperti biasa, mis. `081140002003`.
+3. **Nama penerima chat**: mis. `Pak Sirjon`.
+4. Ubah isi pesan otomatis bila perlu. Kode yang otomatis diganti:
+   `{produk}` nama produk · `{harga}` harga · `{satuan}` ekor/botol · `{pemilik}` nama penerima · `{usaha}` nama usaha.
+   Tulisan di antara `*bintang*` menjadi **tebal** di WhatsApp.
 
    Contoh: `Halo {pemilik}, saya mau pesan *{produk}* ({harga}) dari website RFF. Apakah masih tersedia?`
-5. Tekan **Save / Simpan**.
-
-Di halaman yang sama Anda juga bisa mengubah alamat, **koordinat Google Maps**,
-jam operasional, area antar, dan link Instagram/Facebook/TikTok
-(ikon sosmed baru muncul setelah link diisi lengkap, diawali `https://`).
+5. Tekan **Simpan**.
 
 ---
 
-## 6. Mengubah warna & tampilan
+## 7. Mengubah teks di website
 
-1. ⚙️ **Pengaturan** → **Tema & Tampilan**.
-2. Klik kotak warna untuk memilih warna baru (warna utama bawaan: ungu `#6B21A8`).
-   - *Warna Utama*: tombol, label, aksen judul
-   - *Warna Kedua*: gradasi & dekorasi
-   - *Warna Aksen*: kuning telur/emas (tombol WhatsApp di hero, angka langkah)
-3. Pilih **Font Isi**, **Font Judul**, dan **Sudut Membulat**.
-4. Tekan **Save / Simpan**.
+- **Teks Beranda** — dibagi per bagian (Hero, Keunggulan, Produk Unggulan, Tentang RFF,
+  Cara Pesan, Testimoni, Galeri, FAQ, Lokasi). Tekan judul bagian untuk membuka isinya.
+- **Teks Halaman Lain** — halaman katalog, detail produk, halaman 404, footer, dan label
+  tombol/menu (mis. "Pesan via WhatsApp").
 
-> Tips: pilih warna utama yang **gelap** agar tulisan putih di tombol tetap mudah dibaca.
-> Jika hasilnya kurang cocok, kembalikan ke kode warna bawaan di atas.
-
-**Mengatur bagian beranda:** ⚙️ Pengaturan → **Susunan Beranda**. Geser (drag) untuk
-mengubah urutan, matikan **Tampilkan** untuk menyembunyikan suatu bagian.
-
-**Mengubah teks beranda** (judul hero, cerita "Tentang RFF", langkah cara pesan, dll.):
-⚙️ Pengaturan → **Teks Beranda**.
+Isian yang dikosongkan biasanya **menyembunyikan** teks tersebut atau memakai teks bawaan.
 
 ---
 
-## 7. Testimoni, FAQ, Galeri, Keunggulan
+## 8. Mengubah warna & tampilan
 
-- **💬 Testimoni** — hanya masukkan **testimoni asli** dari pelanggan, sebaiknya dengan
-  izin mereka (boleh dari chat WhatsApp). Testimoni contoh bawaan sengaja disembunyikan.
-  Bagian Testimoni di beranda otomatis muncul setelah ada minimal satu testimoni yang
-  **Tampilkan di Website** = aktif.
-- **❓ FAQ** — pertanyaan yang sering ditanyakan pelanggan. Juga membantu tampil di Google.
-- **🖼️ Galeri** — foto suasana peternakan. Isi *Teks Alternatif* untuk SEO.
-- **⭐ Keunggulan** — poin-poin kelebihan RFF, pilih ikon yang sesuai.
+1. **Warna & Font** → klik kotak warna atau ketik kode warna (mis. `#6B21A8` = ungu bawaan).
+   Warna langsung terlihat di panel admin sebagai pratinjau.
+2. Pilih **Font isi**, **Font judul**, dan **Sudut membulat**.
+3. Tekan **Simpan**.
 
----
+> Pilih warna utama yang **gelap** agar tulisan putih di tombol tetap mudah dibaca.
 
-## 8. SEO (agar mudah ditemukan di Google)
-
-⚙️ Pengaturan → **SEO (Google)**:
-- **Judul Beranda** & **Deskripsi Beranda** — teks yang muncul di hasil pencarian Google.
-  Sertakan kata seperti *ayam kampung Kendari*.
-- **Kode Verifikasi Google Search Console** — isi jika diminta oleh pembuat website.
-
-Tips: tulis deskripsi produk yang lengkap dan alami (sebut "Kendari", "ayam kampung",
-cara penyajian), dan minta pelanggan memberi ulasan di **Google Maps / Google Business Profile**.
+**Susunan Beranda**: pakai panah ▲▼ untuk mengubah urutan bagian; matikan **Tampilkan
+di beranda** untuk menyembunyikan bagian. Lalu **Simpan**.
 
 ---
 
-## 9. Berapa lama perubahan tampil?
+## 9. Testimoni, FAQ, Galeri, Keunggulan
+
+Semua memakai cara yang sama: buka menunya → **+ Tambah** atau **Edit** → isi → **Simpan**.
+
+- **Testimoni**: hanya testimoni **asli** dari pelanggan (sebaiknya dengan izin). Contoh bawaan
+  sengaja disembunyikan. Bagian Testimoni di beranda muncul otomatis setelah ada testimoni
+  yang **Tampilkan di website** aktif.
+- **Galeri**: isi juga *Penjelasan isi foto* — membantu website muncul di Google.
+
+---
+
+## 10. Berapa lama perubahan tampil?
 
 | Langkah | Waktu |
 |---|---|
-| Tekan Save di admin | tersimpan seketika ke GitHub |
-| Website dibangun ulang otomatis (Cloudflare Pages) | ± 1–3 menit |
+| Tekan **Simpan** | tersimpan seketika |
+| Website diperbarui otomatis | ± 1–3 menit (lihat status di kanan atas) |
 | Tampil di browser | *refresh* halaman (tarik layar ke bawah di HP) |
 | Muncul di hasil Google | beberapa hari – minggu (diatur Google) |
 
-**Perubahan belum muncul setelah 5 menit?**
-- Refresh halaman / buka di mode penyamaran (incognito).
-- Kemungkinan ada isian yang salah format (mis. harga diisi "Rp 120.000"). Website lama
-  tetap tayang dengan aman. Perbaiki isiannya, atau hubungi pembuat website untuk cek
-  menu *Deployments* di Cloudflare.
+**Belum berubah setelah 5 menit?** Refresh, atau buka di mode penyamaran (incognito).
+Jika status 🔴, hubungi pembuat website — website lama tetap tampil dengan aman.
 
 ---
 
-## 10. Hal yang sebaiknya TIDAK dilakukan
-- Jangan mengubah **Slug** produk yang sudah tayang (link lama di Google akan rusak).
-- Jangan mengubah **Alamat Website** kecuali sedang pindah domain.
-- Jangan memasukkan testimoni karangan — merusak kepercayaan & melanggar aturan Google.
-- Jangan membagikan kata sandi GitHub ke orang lain; tambahkan mereka sebagai collaborator.
+## 11. Hal yang sebaiknya TIDAK dilakukan
+- Jangan mengubah **alamat halaman (slug)** produk yang sudah tayang (link lama akan rusak).
+- Jangan memasukkan testimoni karangan.
+- Jangan membagikan password; minta pembuat website membuatkan akun sendiri untuk tiap pengelola.
+- Jika ada pesan *"Ada perubahan lain yang baru saja disimpan"*, refresh halaman lalu ulangi —
+  artinya pengelola lain baru saja menyimpan.

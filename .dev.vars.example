@@ -1,0 +1,5 @@
+# Salin menjadi .dev.vars (JANGAN di-commit) untuk `npm run admin:dev`.
+# SESSION_SECRET: teks acak minimal 32 karakter, mis. hasil: node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"
+SESSION_SECRET=ganti-dengan-teks-acak-minimal-32-karakter-xxxxxxxx
+# ADMIN_USERS: hasil `npm run admin:user` (beberapa akun pisahkan dengan ;)
+ADMIN_USERS=

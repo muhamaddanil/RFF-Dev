@@ -11,7 +11,7 @@ const items = await getFeatures();
   items.length > 0 && (
     <section id="keunggulan" class="section" aria-labelledby="keunggulan-title">
       <div class="container-x">
-        <SectionHeading id="keunggulan-title" eyebrow="Keunggulan" title={home.keunggulan.title} subtitle={home.keunggulan.subtitle} />
+        <SectionHeading id="keunggulan-title" eyebrow={home.keunggulan.eyebrow} title={home.keunggulan.title} subtitle={home.keunggulan.subtitle} />
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {items.map((it, i) => (
             <li class="card reveal flex gap-4 p-5 sm:p-6" style={`--delay:${(i % 3) * 80}ms`}>

@@ -9,7 +9,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import { getProducts, productSlug, productUrl, type Produk } from '../../lib/content';
 import { priceLabel, rupiah } from '../../lib/format';
 import { resolveImage } from '../../lib/images';
-import { seo, settings } from '../../lib/site';
+import { seo, settings, pages, labels } from '../../lib/site';
 import { productSchema, breadcrumbSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -37,7 +37,8 @@ const d = product.data;
 const site = Astro.site!;
 const url = new URL(productUrl(product), site).href;
 const { Content } = await render(product);
-const price = priceLabel(d.harga, d.satuan, d.labelHarga);
+const price = priceLabel(d.harga, d.satuan, d.labelHarga, labels.askPrice);
+const P = pages.produk;
 
 const photos = [d.foto, ...d.galeri].filter(Boolean);
 const schemaImages = (
@@ -90,7 +91,7 @@ const statusStyle = {
       <ol class="flex items-center gap-1.5">
         <li><a href="/" class="hover:text-primary">Beranda</a></li>
         <li aria-hidden="true"><Icon name="chevron-right" size={14} /></li>
-        <li><a href="/produk/" class="hover:text-primary">Produk</a></li>
+        <li><a href="/produk/" class="hover:text-primary">{labels.navProduk}</a></li>
         <li aria-hidden="true"><Icon name="chevron-right" size={14} /></li>
         <li aria-current="page" class="truncate font-medium text-ink">{d.nama}</li>
       </ol>
@@ -134,23 +135,28 @@ const statusStyle = {
             <span class="text-4xl font-extrabold text-ink">{price.price}</span>
             {price.unit && <span class="text-muted">{price.unit}</span>}
           </p>
-          <p class="mt-2 text-sm text-muted">Harga dapat berubah sewaktu-waktu. Konfirmasi harga & ketersediaan lewat WhatsApp.</p>
+          {P.priceNote && <p class="mt-2 text-sm text-muted">{P.priceNote}</p>}
           <div class="mt-5 flex flex-col gap-3 sm:flex-row">
             <WhatsAppButton product={d} class="flex-1 py-3.5 text-base" />
             <a href="/produk/" class="btn btn-outline">
-              <Icon name="arrow-left" size={20} /> Produk lain
+              <Icon name="arrow-left" size={20} /> {P.backButton}
             </a>
           </div>
-          <ul class="mt-5 grid gap-2 border-t border-line pt-5 text-sm text-ink/80 sm:grid-cols-2">
-            <li class="flex items-center gap-2"><Icon name="truk" size={18} class="text-primary" /> Antar se-{city}</li>
-            <li class="flex items-center gap-2"><Icon name="ayam" size={18} class="text-primary" /> Ayam kampung asli</li>
-            <li class="flex items-center gap-2"><Icon name="perisai" size={18} class="text-primary" /> Halal & higienis</li>
-            <li class="flex items-center gap-2"><Icon name="chat" size={18} class="text-primary" /> Pesan mudah via WA</li>
-          </ul>
+          {
+            P.features.length > 0 && (
+              <ul class="mt-5 grid gap-2 border-t border-line pt-5 text-sm text-ink/80 sm:grid-cols-2">
+                {P.features.map((f) => (
+                  <li class="flex items-center gap-2">
+                    <Icon name={f.ikon} size={18} class="text-primary" /> {f.teks}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
         </div>
 
         <div class="prose-rff mt-8">
-          <h2>Tentang {d.nama}</h2>
+          <h2>{P.descTitle.replace('{produk}', d.nama)}</h2>
           <Content />
         </div>
       </div>
@@ -160,7 +166,7 @@ const statusStyle = {
       related.length > 0 && (
         <section class="mt-20" aria-labelledby="related-title">
           <h2 id="related-title" class="mb-8 text-2xl font-bold sm:text-3xl">
-            Produk Lain dari {settings.shortName}
+            {P.relatedTitle}
           </h2>
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (

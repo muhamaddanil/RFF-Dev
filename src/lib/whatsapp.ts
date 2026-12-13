@@ -1,4 +1,4 @@
-import { settings } from './site';
+import { settings, labels } from './site';
 import { rupiah } from './format';
 
 /** "0811-4000-2003" / "+62 811..." / "62811..." → "6281140002003" */
@@ -54,7 +54,7 @@ export function productWa(p: ProdukForWa) {
   const template = !habis && p.pesanWa ? p.pesanWa : habis ? settings.waTemplateHabis : settings.waTemplate;
   return {
     href: waLink(fillTemplate(template, vars)),
-    label: habis ? 'Tanya Ketersediaan' : 'Pesan via WhatsApp',
+    label: habis ? labels.askStock : labels.orderWa,
     habis,
   };
 }

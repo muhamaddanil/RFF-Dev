@@ -1,6 +1,7 @@
 ---
 import ProductCard from './ProductCard.astro';
 import { usedCategories, type Produk } from '../lib/content';
+import { labels } from '../lib/site';
 
 interface Props {
   products: Produk[];
@@ -17,14 +18,14 @@ const showFilter = filter && categories.length > 1;
   {
     showFilter && (
       <div class="js-only reveal mb-8 flex snap-x gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center" role="group" aria-label={label}>
-        {['Semua', ...categories].map((k, i) => (
+        {['*', ...categories].map((k, i) => (
           <button
             type="button"
             data-filter={k}
             aria-pressed={i === 0 ? 'true' : 'false'}
             class="shrink-0 snap-start rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink/80 transition hover:border-primary/40 hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
           >
-            {k}
+            {k === '*' ? labels.filterAll : k}
           </button>
         ))}
       </div>
@@ -33,7 +34,7 @@ const showFilter = filter && categories.length > 1;
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {products.map((p) => <ProductCard product={p} headingLevel={headingLevel} />)}
   </div>
-  <p class="hidden py-10 text-center text-muted" data-empty>Belum ada produk di kategori ini.</p>
+  <p class="hidden py-10 text-center text-muted" data-empty>{labels.emptyCategory}</p>
 </div>
 
 <script>
@@ -47,7 +48,7 @@ const showFilter = filter && categories.length > 1;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         let shown = 0;
         cards.forEach((card) => {
-          const show = k === 'Semua' || card.dataset.kategori === k;
+          const show = k === '*' || card.dataset.kategori === k;
           card.hidden = !show;
           card.classList.add('is-visible');
           if (show) shown++;

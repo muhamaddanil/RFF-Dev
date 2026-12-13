@@ -4,8 +4,8 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
-import { settings, theme, seo, RADIUS } from '../lib/site';
-import { fontSetup } from '../lib/fonts';
+import { settings, theme, seo } from '../lib/site';
+import { themeStyles } from '../lib/theme-css';
 import { resolveImage } from '../lib/images';
 import { localBusinessSchema, websiteSchema, jsonLd } from '../lib/schema';
 import { getProducts } from '../lib/content';
@@ -28,12 +28,7 @@ const canonical = Astro.props.canonical ?? new URL(Astro.url.pathname, site).hre
 
 // ——— Tema dinamis → CSS variables ———
 const c = theme.colors;
-const fonts = fontSetup(theme.fontBody, theme.fontHeading);
-const themeCss =
-  `:root{--c-primary:${c.primary};--c-secondary:${c.secondary};--c-accent:${c.accent};--c-bg:${c.background};` +
-  `--c-surface:${c.surface};--c-text:${c.text};--c-muted:${c.muted};--c-whatsapp:${c.whatsapp};` +
-  `--font-body:${fonts.bodyStack};--font-heading:${fonts.headingStack};--radius:${RADIUS[theme.radius]};color-scheme:light}` +
-  fonts.css;
+const { css: themeCss, preload: fontPreload } = themeStyles();
 
 // ——— Gambar Open Graph (preview saat dibagikan di WA/FB) ———
 const ogMeta = resolveImage(image) ?? resolveImage(seo.ogImage);
@@ -104,7 +99,7 @@ const hasGeo = lat !== undefined && lng !== undefined;
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Font self-host (hanya yang dipilih di admin) -->
-    {fonts.preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {fontPreload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <style is:inline set:html={themeCss} />
     <script is:inline>document.documentElement.classList.add('js');</script>
 

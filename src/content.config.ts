@@ -11,8 +11,8 @@ const optionalNumber = z.preprocess(
 const order = z.coerce.number().default(99);
 const visible = z.boolean().nullish().transform((v) => v !== false);
 
-export const KATEGORI = ['Ayam Hidup', 'Ayam Potong', 'Olahan', 'Lainnya'] as const;
-export const STATUS = ['Tersedia', 'Stok Terbatas', 'Habis'] as const;
+import { KATEGORI, STATUS, IKON } from './lib/constants';
+export { KATEGORI, STATUS, IKON };
 
 const produk = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/produk' }),
@@ -67,8 +67,6 @@ const galeri = defineCollection({
     urutan: order,
   }),
 });
-
-export const IKON = ['ayam', 'daun', 'truk', 'pisau', 'perisai', 'rumah', 'telur', 'hati', 'jam', 'bintang'] as const;
 
 const keunggulan = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/keunggulan' }),

@@ -6,6 +6,7 @@ import { home, settings, fullAddress } from '../../lib/site';
 import { displayPhone, phoneE164 } from '../../lib/whatsapp';
 import { formatDays } from '../../lib/format';
 
+const L = home.lokasi;
 const { lat, lng } = settings.geo;
 const hasGeo = lat !== undefined && lng !== undefined;
 const query = hasGeo ? `${lat},${lng}` : `${settings.businessName}, ${fullAddress}`;
@@ -15,25 +16,25 @@ const directions = settings.mapsLink || `https://www.google.com/maps/dir/?api=1&
 
 <section id="lokasi" class="section" aria-labelledby="lokasi-title">
   <div class="container-x">
-    <SectionHeading id="lokasi-title" eyebrow="Lokasi" title={home.lokasi.title} subtitle={home.lokasi.subtitle} />
+    <SectionHeading id="lokasi-title" eyebrow={home.lokasi.eyebrow} title={home.lokasi.title} subtitle={home.lokasi.subtitle} />
     <div class="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
       <div class="card reveal flex flex-col gap-6 p-6 sm:p-8">
         <div class="flex gap-4">
           <span class="grid size-11 shrink-0 place-items-center rounded-card bg-primary-soft text-primary"><Icon name="pin" /></span>
           <div>
-            <h3 class="font-sans font-bold">Alamat Peternakan</h3>
+            <h3 class="font-sans font-bold">{L.addressTitle}</h3>
             <address class="mt-1 leading-relaxed text-muted not-italic">{settings.businessName}<br />{fullAddress}</address>
           </div>
         </div>
         <div class="flex gap-4">
           <span class="grid size-11 shrink-0 place-items-center rounded-card bg-primary-soft text-primary"><Icon name="clock" /></span>
           <div>
-            <h3 class="font-sans font-bold">Jam Operasional</h3>
+            <h3 class="font-sans font-bold">{L.hoursTitle}</h3>
             <ul class="mt-1 space-y-1 text-muted">
               {
                 settings.openingHours.map((h) => (
                   <li>
-                    <span class="font-medium text-ink">{formatDays(h.days)}</span>: {h.opens} – {h.closes} WITA
+                    <span class="font-medium text-ink">{formatDays(h.days)}</span>: {h.opens} – {h.closes} {settings.timezone}
                   </li>
                 ))
               }
@@ -43,7 +44,7 @@ const directions = settings.mapsLink || `https://www.google.com/maps/dir/?api=1&
         <div class="flex gap-4">
           <span class="grid size-11 shrink-0 place-items-center rounded-card bg-primary-soft text-primary"><Icon name="phone" /></span>
           <div>
-            <h3 class="font-sans font-bold">WhatsApp / Telepon</h3>
+            <h3 class="font-sans font-bold">{L.phoneTitle}</h3>
             <p class="mt-1 text-muted">
               <a href={`tel:${phoneE164()}`} class="font-medium text-ink hover:text-primary">
                 {displayPhone(settings.whatsapp)}
@@ -53,9 +54,9 @@ const directions = settings.mapsLink || `https://www.google.com/maps/dir/?api=1&
           </div>
         </div>
         <div class="mt-auto flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-          <WhatsAppButton class="flex-1" label="Chat WhatsApp" />
+          <WhatsAppButton class="flex-1" label={L.waButton} />
           <a href={directions} target="_blank" rel="noopener" class="btn btn-outline flex-1">
-            <Icon name="map" size={20} /> Petunjuk Arah
+            <Icon name="map" size={20} /> {L.mapButton}
           </a>
         </div>
       </div>

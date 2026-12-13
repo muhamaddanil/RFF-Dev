@@ -74,7 +74,7 @@ const HeadingTag = isFirst ? 'h1' : 'h2';
       <div class="absolute -bottom-5 left-4 flex items-center gap-3 rounded-card bg-surface px-4 py-3 shadow-lift sm:left-6">
         <span class="grid size-10 place-items-center rounded-full bg-accent-soft text-primary"><Icon name="truk" size={22} /></span>
         <span class="text-sm leading-tight">
-          <span class="block font-bold text-ink">Siap antar</span>
+          {h.floatingTitle && <span class="block font-bold text-ink">{h.floatingTitle}</span>}
           <span class="text-muted">{settings.deliveryArea || settings.address.city}</span>
         </span>
       </div>

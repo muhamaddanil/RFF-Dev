@@ -11,13 +11,13 @@ const total = (await getProducts()).length;
 
 <section id="produk" class="section bg-gradient-to-b from-transparent via-primary-soft/60 to-transparent" aria-labelledby="produk-title">
   <div class="container-x">
-    <SectionHeading id="produk-title" eyebrow="Produk & Harga" title={home.produk.title} subtitle={home.produk.subtitle} />
+    <SectionHeading id="produk-title" eyebrow={home.produk.eyebrow} title={home.produk.title} subtitle={home.produk.subtitle} />
     <ProductGrid products={featured} />
     {
       total > featured.length && (
         <div class="mt-10 text-center">
           <a href="/produk/" class="btn btn-outline px-6">
-            Lihat semua {total} produk
+            {home.produk.allButton.replace('{jumlah}', String(total))}
             <Icon name="arrow-right" size={20} />
           </a>
         </div>

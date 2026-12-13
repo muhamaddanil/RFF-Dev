@@ -2,24 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import { seo } from '../lib/site';
+import { seo, pages } from '../lib/site';
+
+const n = pages.notFound;
 ---
 
-<BaseLayout title={`Halaman Tidak Ditemukan | ${seo.titleSuffix}`} description="Halaman yang Anda cari tidak ditemukan." noindex>
+<BaseLayout title={`${n.title} | ${seo.titleSuffix}`} description={n.text || n.title} noindex>
   <section class="section">
     <div class="container-x flex max-w-2xl flex-col items-center text-center">
       <div class="relative">
         <span class="grid size-28 place-items-center rounded-full bg-primary-soft text-primary"><Icon name="ayam" size={64} strokeWidth={1.4} /></span>
         <span class="absolute -top-2 -right-4 rounded-full bg-accent px-3 py-1 font-display text-lg font-bold text-ink">404</span>
       </div>
-      <h1 class="mt-8 text-3xl font-bold sm:text-4xl">Waduh, ayamnya kabur!</h1>
-      <p class="mt-4 text-lg text-muted">
-        Halaman yang Anda cari tidak ditemukan atau sudah dipindahkan. Silakan kembali ke beranda, lihat katalog produk, atau tanyakan langsung lewat WhatsApp.
-      </p>
+      <h1 class="mt-8 text-3xl font-bold sm:text-4xl">{n.title}</h1>
+      {n.text && <p class="mt-4 text-lg text-muted">{n.text}</p>}
       <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-        <a href="/" class="btn btn-primary"><Icon name="home" size={20} /> Kembali ke Beranda</a>
-        <a href="/produk/" class="btn btn-outline">Lihat Produk</a>
-        <WhatsAppButton variant="accent" label="Chat WhatsApp" />
+        <a href="/" class="btn btn-primary"><Icon name="home" size={20} /> {n.homeButton}</a>
+        <a href="/produk/" class="btn btn-outline">{n.catalogButton}</a>
+        <WhatsAppButton variant="accent" label={n.waButton} />
       </div>
     </div>
   </section>

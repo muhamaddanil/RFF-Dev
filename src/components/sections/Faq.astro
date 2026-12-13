@@ -13,7 +13,7 @@ const items = await getFaqs();
   items.length > 0 && (
     <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="container-x max-w-3xl">
-        <SectionHeading id="faq-title" eyebrow="FAQ" title={home.faq.title} subtitle={home.faq.subtitle} />
+        <SectionHeading id="faq-title" eyebrow={home.faq.eyebrow} title={home.faq.title} subtitle={home.faq.subtitle} />
         <div class="space-y-3">
           {items.map((f, i) => (
             <details class="card reveal group overflow-hidden" name="faq" open={i === 0}>
@@ -30,7 +30,7 @@ const items = await getFaqs();
           ))}
         </div>
         <div class="mt-10 text-center">
-          <WhatsAppButton variant="outline" label="Tanya Lewat WhatsApp" />
+          <WhatsAppButton variant="outline" label={home.faq.button} />
         </div>
       </div>
     </section>

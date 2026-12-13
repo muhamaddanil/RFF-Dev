@@ -20,15 +20,10 @@
 /favicon.ico
   Cache-Control: public, max-age=86400
 
-# Admin panel: jangan diindeks, CSP khusus untuk Sveltia CMS (GitHub API & Worker auth)
+# Panel admin: jangan diindeks & jangan di-cache
 /admin/*
-  ! Content-Security-Policy
-  ! X-Frame-Options
-  ! Cross-Origin-Opener-Policy
-  Cross-Origin-Opener-Policy: same-origin-allow-popups
   X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://*.githubusercontent.com https://github.com https://*.workers.dev https://www.githubstatus.com; frame-src 'self' blob: https://www.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Cache-Control: no-store
 
 /sitemap*
   Cache-Control: public, max-age=3600

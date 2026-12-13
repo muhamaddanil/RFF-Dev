@@ -11,7 +11,7 @@ const items = await getGallery();
   items.length > 0 && (
     <section id="galeri" class="section" aria-labelledby="galeri-title">
       <div class="container-x">
-        <SectionHeading id="galeri-title" eyebrow="Galeri" title={home.galeri.title} subtitle={home.galeri.subtitle} />
+        <SectionHeading id="galeri-title" eyebrow={home.galeri.eyebrow} title={home.galeri.title} subtitle={home.galeri.subtitle} />
         <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {items.map((g, i) => (
             <li class="reveal group relative overflow-hidden rounded-card-lg" style={`--delay:${(i % 3) * 70}ms`}>

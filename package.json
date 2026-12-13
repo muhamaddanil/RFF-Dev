@@ -12,7 +12,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "admin:user": "node scripts/admin-user.mjs",
+    "admin:dev": "node scripts/admin-dev.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -23,7 +25,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.3.8",
     "sharp": "^0.35.6",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

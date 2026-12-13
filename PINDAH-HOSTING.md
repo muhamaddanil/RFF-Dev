@@ -9,11 +9,13 @@ Yang perlu diperhatikan setiap kali pindah:
 
 1. **Alamat website** — ubah `siteUrl` (admin → Pengaturan Umum → Alamat Website) atau set
    variabel lingkungan `SITE_URL` di hosting baru. Dipakai untuk canonical, sitemap, Open Graph.
-2. **Admin (Sveltia CMS)** — login tetap lewat Cloudflare Worker `sveltia-cms-auth`, yang
-   tidak bergantung pada hosting website. Cukup perbarui:
-   - `ALLOWED_DOMAINS` di Worker → tambahkan domain baru
-   - *Homepage URL* di GitHub OAuth App
-   - `site_url` / `display_url` di `public/admin/config.yml`
+2. **Panel admin** — server admin (`functions/api/[[path]].js`) memakai Cloudflare Pages Functions.
+   **Website** bisa pindah ke mana saja, tetapi **admin hanya berjalan otomatis di Cloudflare Pages**.
+   Pilihan saat pindah:
+   - Biarkan proyek Cloudflare Pages tetap ada khusus untuk admin (mis. `admin.domain-anda`), atau
+   - Pindahkan fungsi itu ke layanan setara (Netlify Functions / Vercel Functions). Kodenya memakai
+     Web API standar (`Request`, `Response`, `fetch`, `crypto.subtle`) sehingga cukup dibungkus
+     ulang; secret yang sama (`SESSION_SECRET`, `ADMIN_USERS`, `GITHUB_TOKEN`) dipindahkan.
 3. **Header keamanan & redirect** — `public/_headers` dan `public/_redirects` dipahami
    Cloudflare Pages & Netlify. Penyedia lain perlu konfigurasi setara (contoh di bawah).
 4. **Auto-deploy** — agar perubahan dari admin otomatis tayang, hosting baru harus
@@ -28,9 +30,6 @@ Yang perlu diperhatikan setiap kali pindah:
 2. Build command `npm run build`, publish directory `dist`.
 3. Environment: `NODE_VERSION=22` (dan opsional `SITE_URL`).
 4. `_headers` & `_redirects` langsung berlaku (format sama).
-   Catatan: hapus baris `! Content-Security-Policy` / `! X-Frame-Options` di blok `/admin/*`
-   karena Netlify tidak mendukung sintaks `!`; sebagai gantinya pindahkan CSP situs utama
-   dari blok `/*` ke daftar path halaman publik, atau hapus CSP untuk `/admin/*`.
 5. Domain: *Domain management → Add domain*; Netlify mengatur www ↔ non-www otomatis.
 
 ## Vercel
@@ -113,8 +112,8 @@ Yang perlu diperhatikan setiap kali pindah:
    </IfModule>
    ```
    Untuk Nginx: `error_page 404 /404.html;` dan `try_files $uri $uri/ =404;`.
-4. **Admin** tetap bisa dipakai (perubahan masuk ke GitHub), tetapi website hosting biasa
-   tidak ter-update otomatis. Pilihan: build & upload ulang manual setelah mengubah konten,
+4. **Admin** tidak berjalan di hosting biasa (butuh Pages Functions). Ubah konten lewat admin
+   di Cloudflare atau edit file di repo, lalu build & upload ulang. Pilihan: build & upload ulang manual setelah mengubah konten,
    atau buat GitHub Actions yang build lalu upload via FTP (mis. `SamKirkland/FTP-Deploy-Action`).
 
 ---

@@ -5,8 +5,8 @@ export function rupiah(value?: number): string {
 }
 
 /** Teks harga untuk ditampilkan: "mulai dari Rp100.000 / ekor" atau "Tanya harga" */
-export function priceLabel(harga?: number, satuan?: string, label?: string) {
-  if (!harga) return { price: 'Tanya harga', prefix: '', unit: satuan ? `per ${satuan}` : '' };
+export function priceLabel(harga?: number, satuan?: string, label?: string, askPrice = 'Tanya harga') {
+  if (!harga) return { price: askPrice, prefix: '', unit: satuan ? `per ${satuan}` : '' };
   return { price: rupiah(harga), prefix: label ?? '', unit: satuan ? `/ ${satuan}` : '' };
 }
 

@@ -13,7 +13,7 @@ const initials = (n: string) => n.replace(/^(ibu|bu|pak|bapak|kak|mas|mbak)\s+/i
   items.length > 0 && (
     <section id="testimoni" class="section" aria-labelledby="testimoni-title">
       <div class="container-x">
-        <SectionHeading id="testimoni-title" eyebrow="Testimoni" title={home.testimoni.title} subtitle={home.testimoni.subtitle} />
+        <SectionHeading id="testimoni-title" eyebrow={home.testimoni.eyebrow} title={home.testimoni.title} subtitle={home.testimoni.subtitle} />
         <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((t, i) => (
             <li class="card reveal flex flex-col p-6" style={`--delay:${(i % 3) * 80}ms`}>

@@ -1,11 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { settings, fullAddress, socialLinks, isSectionEnabled } from '../lib/site';
+import { settings, fullAddress, socialLinks, isSectionEnabled, pages } from '../lib/site';
 import { generalWaLink, displayPhone } from '../lib/whatsapp';
 import { formatDays } from '../lib/format';
 
 const year = new Date().getFullYear();
+const f = pages.footer;
 const iconFor = (name: string) => name.toLowerCase();
 ---
 
@@ -39,7 +40,7 @@ const iconFor = (name: string) => name.toLowerCase();
     </div>
 
     <div>
-      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">Kontak</h2>
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">{f.contactTitle}</h2>
       <ul class="mt-4 space-y-3 text-sm text-white/85">
         <li class="flex gap-3">
           <Icon name="pin" size={18} class="mt-0.5 shrink-0 text-accent" />
@@ -55,14 +56,14 @@ const iconFor = (name: string) => name.toLowerCase();
     </div>
 
     <div>
-      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">Jam Buka</h2>
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">{f.hoursTitle}</h2>
       <ul class="mt-4 space-y-2 text-sm text-white/85">
         {
           settings.openingHours.map((h) => (
             <li class="flex gap-3">
               <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-accent" />
               <span>
-                {formatDays(h.days)}: {h.opens} – {h.closes} WITA
+                {formatDays(h.days)}: {h.opens} – {h.closes} {settings.timezone}
               </span>
             </li>
           ))
@@ -71,21 +72,21 @@ const iconFor = (name: string) => name.toLowerCase();
     </div>
 
     <nav aria-label="Tautan footer">
-      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">Menu</h2>
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">{f.menuTitle}</h2>
       <ul class="mt-4 space-y-2 text-sm text-white/85">
-        <li><a href="/" class="hover:text-white hover:underline">Beranda</a></li>
-        <li><a href="/produk/" class="hover:text-white hover:underline">Katalog Produk</a></li>
-        {isSectionEnabled('cara-pesan') && <li><a href="/#cara-pesan" class="hover:text-white hover:underline">Cara Pesan</a></li>}
-        {isSectionEnabled('faq') && <li><a href="/#faq" class="hover:text-white hover:underline">FAQ</a></li>}
-        {isSectionEnabled('lokasi') && <li><a href="/#lokasi" class="hover:text-white hover:underline">Lokasi</a></li>}
+        <li><a href="/" class="hover:text-white hover:underline">{f.linkHome}</a></li>
+        <li><a href="/produk/" class="hover:text-white hover:underline">{f.linkCatalog}</a></li>
+        {isSectionEnabled('cara-pesan') && <li><a href="/#cara-pesan" class="hover:text-white hover:underline">{f.linkHowTo}</a></li>}
+        {isSectionEnabled('faq') && <li><a href="/#faq" class="hover:text-white hover:underline">{f.linkFaq}</a></li>}
+        {isSectionEnabled('lokasi') && <li><a href="/#lokasi" class="hover:text-white hover:underline">{f.linkLocation}</a></li>}
       </ul>
     </nav>
   </div>
 
   <div class="relative border-t border-white/10">
     <div class="container-x flex flex-col gap-2 py-6 pb-24 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
-      <p>&copy; {year} {settings.businessName}. Hak cipta dilindungi.</p>
-      <p>Peternakan ayam kampung di {settings.address.city}, {settings.address.region}.</p>
+      <p>&copy; {year} {settings.businessName}. {f.copyright}</p>
+      {f.bottomText && <p>{f.bottomText}</p>}
     </div>
   </div>
 </footer>

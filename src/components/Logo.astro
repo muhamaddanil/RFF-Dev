@@ -26,9 +26,11 @@ const longName = settings.businessName.split(/\s[–-]\s/).pop() ?? settings.bus
       </span>
       <span class="flex flex-col leading-none">
         <span class:list={['font-display text-[1.05rem] font-bold', inverted ? 'text-white' : 'text-ink']}>{longName}</span>
-        <span class:list={['mt-1 text-[0.7rem] font-medium tracking-wide uppercase', inverted ? 'text-white/70' : 'text-muted']}>
-          Ayam Kampung Kendari
-        </span>
+        {settings.logoSubtitle && (
+          <span class:list={['mt-1 text-[0.7rem] font-medium tracking-wide uppercase', inverted ? 'text-white/70' : 'text-muted']}>
+            {settings.logoSubtitle}
+          </span>
+        )}
       </span>
     </span>
   )

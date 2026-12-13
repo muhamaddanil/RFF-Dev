@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { productWa, generalWaLink } from '../lib/whatsapp';
+import { labels } from '../lib/site';
 
 interface Props {
   product?: { nama: string; harga?: number; satuan?: string; status: string; pesanWa?: string };
@@ -10,7 +11,7 @@ interface Props {
   full?: boolean;
 }
 const { product, label, variant = 'primary', class: className = '', full = false } = Astro.props;
-const wa = product ? productWa(product) : { href: generalWaLink(), label: 'Chat WhatsApp', habis: false };
+const wa = product ? productWa(product) : { href: generalWaLink(), label: labels.chatWa, habis: false };
 const text = label ?? wa.label;
 const variantClass = {
   primary: wa.habis ? 'btn-outline' : 'btn-primary',
