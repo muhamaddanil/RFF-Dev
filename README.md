@@ -106,6 +106,14 @@ git push -u origin main
    *Pengaturan Umum → Alamat Website* (atau `siteUrl` di `src/data/settings.json`) dan
    ke `site_url` di `public/admin/config.yml`.
 
+### 3.2b Alternatif: Cloudflare Workers (static assets) — yang dipakai saat ini
+Jika proyek dibuat lewat **Workers & Pages → Create → Import repository** (mode Worker),
+file `wrangler.jsonc` di repo membuat Cloudflare mengunggah `dist/` sebagai situs statis
+(tanpa adapter). Nama di `wrangler.jsonc` (`radhwa-farm`) **harus sama** dengan nama Worker
+di dashboard. Pengaturan: Build command boleh kosong (wrangler menjalankan `npm run build`
+sendiri), Deploy command `npx wrangler deploy`, variabel `NODE_VERSION=22`.
+Alamatnya `https://radhwa-farm.<subdomain-akun>.workers.dev`.
+
 ### 3.3 Autentikasi admin (GitHub OAuth + Cloudflare Worker)
 1. **Deploy Worker** `sveltia-cms-auth`: buka <https://github.com/sveltia/sveltia-cms-auth>,
    klik **Deploy to Cloudflare Workers**. Catat URL-nya, mis.
