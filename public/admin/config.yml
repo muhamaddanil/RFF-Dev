@@ -12,7 +12,7 @@ backend:
   repo: muhamaddanil/RFF-Dev
   branch: main
   # GANTI: URL Cloudflare Worker sveltia-cms-auth (lihat README.md bagian Autentikasi)
-  base_url: https://sveltia-cms-auth.NAMA_AKUN.workers.dev
+  base_url: https://sveltia-cms-auth.muhammaddanil790.workers.dev
   commit_messages:
     create: 'Tambah {{collection}} "{{slug}}" lewat admin'
     update: 'Ubah {{collection}} "{{slug}}" lewat admin'
