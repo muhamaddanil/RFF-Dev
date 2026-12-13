@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
  * Ganti domain cukup di salah satu tempat tersebut.
  */
 const settings = JSON.parse(readFileSync(new URL('./src/data/settings.json', import.meta.url), 'utf-8'));
-const site = (process.env.SITE_URL || settings.siteUrl || 'https://radhwa-farm.pages.dev').replace(/\/+$/, '');
+const site = (process.env.SITE_URL || settings.siteUrl || 'https://radhwa-farm.muhammaddanil790.workers.dev').replace(/\/+$/, '');
 
 export default defineConfig({
   site,
