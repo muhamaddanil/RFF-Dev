@@ -10,7 +10,8 @@ galeri: []
 status: Stok Terbatas
 unggulan: true
 urutan: 7
-pesanWa: "Halo {pemilik}, saya mau pesan *Telur Ayam Kampung* dari website RFF. Berapa harga per butir / per rak, dan apakah masih tersedia?"
+pesanWa: Halo {pemilik}, saya mau pesan *Telur Ayam Kampung* dari website RFF. Berapa harga per butir / per rak, dan apakah masih tersedia?
+harga: 90000
 ---
 Telur ayam kampung segar langsung dari kandang RFF. Kuning telurnya lebih pekat dan rasanya lebih gurih dibandingkan telur ayam ras.
 
