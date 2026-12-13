@@ -21,8 +21,8 @@ backend:
     deleteMedia: 'Hapus "{{path}}" lewat admin'
 
 # GANTI dengan domain website (dipakai tombol "lihat di website")
-site_url: https://radhwa-farm.muhammaddanil790.workers.dev
-display_url: https://radhwa-farm.muhammaddanil790.workers.dev
+site_url: https://radhwa-farm.pages.dev
+display_url: https://radhwa-farm.pages.dev
 logo:
   src: /icon-192.png
 

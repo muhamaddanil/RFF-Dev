@@ -106,7 +106,7 @@ git push -u origin main
    *Pengaturan Umum → Alamat Website* (atau `siteUrl` di `src/data/settings.json`) dan
    ke `site_url` di `public/admin/config.yml`.
 
-### 3.2b Alternatif: Cloudflare Workers (static assets) — yang dipakai saat ini
+### 3.2b Alternatif: Cloudflare Workers (static assets) — cadangan, saat ini memakai Pages
 Jika proyek dibuat lewat **Workers & Pages → Create → Import repository** (mode Worker),
 file `wrangler.jsonc` di repo membuat Cloudflare mengunggah `dist/` sebagai situs statis
 (tanpa adapter). Nama di `wrangler.jsonc` (`radhwa-farm`) **harus sama** dengan nama Worker
