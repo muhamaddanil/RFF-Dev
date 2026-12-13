@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import Icon from '../../components/Icon.astro';
+import { getProducts, productUrl } from '../../lib/content';
+import { seo, settings } from '../../lib/site';
+import { breadcrumbSchema, itemListSchema } from '../../lib/schema';
+
+const products = await getProducts();
+const site = Astro.site!;
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Beranda', url: new URL('/', site).href },
+    { name: 'Produk', url: new URL('/produk/', site).href },
+  ]),
+  itemListSchema(products.map((p) => ({ name: p.data.nama, url: new URL(productUrl(p), site).href }))),
+];
+---
+
+<BaseLayout title={`${seo.catalogTitle} | ${seo.titleSuffix}`} description={seo.catalogDescription} schemas={schemas}>
+  <section class="relative overflow-hidden border-b border-line/60 bg-gradient-to-b from-primary-soft to-transparent">
+    <div class="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-secondary/20 blur-3xl" aria-hidden="true"></div>
+    <div class="container-x relative py-12 sm:py-16">
+      <nav aria-label="Breadcrumb" class="mb-5 text-sm text-muted">
+        <ol class="flex items-center gap-1.5">
+          <li><a href="/" class="hover:text-primary">Beranda</a></li>
+          <li aria-hidden="true"><Icon name="chevron-right" size={14} /></li>
+          <li aria-current="page" class="font-medium text-ink">Produk</li>
+        </ol>
+      </nav>
+      <h1 class="max-w-3xl text-4xl leading-tight font-bold sm:text-5xl">Harga Ayam Kampung Kendari &amp; Produk {settings.shortName}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Ayam kampung hidup, ayam kampung potong bersih, ayam masak parende, telur ayam kampung dan madu langsung dari peternakan keluarga kami di
+        Lepo-Lepo, {settings.address.city}. Pilih produk, lalu pesan lewat WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-10 sm:pt-12" aria-label="Daftar produk">
+    <div class="container-x">
+      <ProductGrid products={products} headingLevel="h2" />
+      <div class="mt-14 flex flex-col items-center gap-4 rounded-card-lg border border-line bg-surface p-8 text-center shadow-soft">
+        <h2 class="text-2xl font-bold">Butuh dalam jumlah banyak?</h2>
+        <p class="max-w-xl text-muted">
+          Untuk acara, aqiqah, atau kebutuhan warung makan, hubungi kami lebih awal agar stok ayam kampung bisa kami siapkan.
+        </p>
+        <WhatsAppButton label="Konsultasi via WhatsApp" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

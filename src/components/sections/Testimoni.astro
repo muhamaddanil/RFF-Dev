@@ -1,0 +1,54 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import Img from '../Img.astro';
+import { home } from '../../lib/site';
+import { getTestimonials } from '../../lib/content';
+
+const items = await getTestimonials();
+const initials = (n: string) => n.replace(/^(ibu|bu|pak|bapak|kak|mas|mbak)\s+/i, '').slice(0, 1).toUpperCase();
+---
+
+{
+  items.length > 0 && (
+    <section id="testimoni" class="section" aria-labelledby="testimoni-title">
+      <div class="container-x">
+        <SectionHeading id="testimoni-title" eyebrow="Testimoni" title={home.testimoni.title} subtitle={home.testimoni.subtitle} />
+        <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((t, i) => (
+            <li class="card reveal flex flex-col p-6" style={`--delay:${(i % 3) * 80}ms`}>
+              <figure class="flex h-full flex-col">
+                <div class="flex items-center justify-between">
+                  <div class="flex gap-0.5 text-accent" role="img" aria-label={`Rating ${t.data.rating} dari 5`}>
+                    {Array.from({ length: 5 }, (_, s) => (
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill={s < t.data.rating ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <Icon name="quote" size={28} class="text-primary/25" />
+                </div>
+                <blockquote class="mt-4 flex-1 leading-relaxed text-ink/85">
+                  <p>“{t.data.pesan}”</p>
+                </blockquote>
+                <figcaption class="mt-5 flex items-center gap-3 border-t border-line pt-4">
+                  {t.data.foto ? (
+                    <Img src={t.data.foto} alt={t.data.nama} widths={[96]} sizes="48px" aspect="1 / 1" class="size-12 rounded-full object-cover" />
+                  ) : (
+                    <span class="grid size-12 place-items-center rounded-full bg-primary-soft font-bold text-primary" aria-hidden="true">
+                      {initials(t.data.nama)}
+                    </span>
+                  )}
+                  <span>
+                    <span class="block font-semibold text-ink">{t.data.nama}</span>
+                    {t.data.lokasi && <span class="text-sm text-muted">{t.data.lokasi}</span>}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

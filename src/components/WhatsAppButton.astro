@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { productWa, generalWaLink } from '../lib/whatsapp';
+
+interface Props {
+  product?: { nama: string; harga?: number; satuan?: string; status: string; pesanWa?: string };
+  label?: string;
+  variant?: 'primary' | 'accent' | 'outline' | 'whatsapp';
+  class?: string;
+  full?: boolean;
+}
+const { product, label, variant = 'primary', class: className = '', full = false } = Astro.props;
+const wa = product ? productWa(product) : { href: generalWaLink(), label: 'Chat WhatsApp', habis: false };
+const text = label ?? wa.label;
+const variantClass = {
+  primary: wa.habis ? 'btn-outline' : 'btn-primary',
+  accent: 'btn-accent',
+  outline: 'btn-outline',
+  whatsapp: 'bg-whatsapp text-ink shadow-soft hover:brightness-95 hover:shadow-lift',
+}[variant];
+---
+
+<a
+  href={wa.href}
+  target="_blank"
+  rel="noopener"
+  class:list={['btn', variantClass, full && 'w-full', className]}
+  data-wa={product ? 'product' : 'general'}
+  aria-label={product ? `${text}: ${product.nama} (membuka WhatsApp)` : `${text} (membuka WhatsApp)`}
+>
+  <Icon name="whatsapp" size={20} />
+  <span>{text}</span>
+</a>

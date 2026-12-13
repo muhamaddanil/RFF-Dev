@@ -1,0 +1,38 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { home } from '../../lib/site';
+import { getFaqs } from '../../lib/content';
+import { paragraphs } from '../../lib/format';
+
+const items = await getFaqs();
+---
+
+{
+  items.length > 0 && (
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container-x max-w-3xl">
+        <SectionHeading id="faq-title" eyebrow="FAQ" title={home.faq.title} subtitle={home.faq.subtitle} />
+        <div class="space-y-3">
+          {items.map((f, i) => (
+            <details class="card reveal group overflow-hidden" name="faq" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-ink transition hover:text-primary [&::-webkit-details-marker]:hidden">
+                <h3 class="font-sans text-base sm:text-lg">{f.data.pertanyaan}</h3>
+                <span class="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary transition group-open:rotate-180">
+                  <Icon name="chevron-down" size={18} />
+                </span>
+              </summary>
+              <div class="px-5 pb-5 leading-relaxed text-muted">
+                {paragraphs(f.data.jawaban).map((p) => <p class="mt-2 first:mt-0">{p}</p>)}
+              </div>
+            </details>
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <WhatsAppButton variant="outline" label="Tanya Lewat WhatsApp" />
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,31 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { home } from '../../lib/site';
+import { getFeatures } from '../../lib/content';
+
+const items = await getFeatures();
+---
+
+{
+  items.length > 0 && (
+    <section id="keunggulan" class="section" aria-labelledby="keunggulan-title">
+      <div class="container-x">
+        <SectionHeading id="keunggulan-title" eyebrow="Keunggulan" title={home.keunggulan.title} subtitle={home.keunggulan.subtitle} />
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {items.map((it, i) => (
+            <li class="card reveal flex gap-4 p-5 sm:p-6" style={`--delay:${(i % 3) * 80}ms`}>
+              <span class="grid size-12 shrink-0 place-items-center rounded-card bg-gradient-to-br from-primary to-secondary text-white shadow-soft">
+                <Icon name={it.data.ikon} size={24} />
+              </span>
+              <div>
+                <h3 class="font-sans text-lg font-bold">{it.data.judul}</h3>
+                {it.data.deskripsi && <p class="mt-1 text-sm leading-relaxed text-muted">{it.data.deskripsi}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

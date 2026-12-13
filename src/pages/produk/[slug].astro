@@ -1,0 +1,174 @@
+---
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts, productSlug, productUrl, type Produk } from '../../lib/content';
+import { priceLabel, rupiah } from '../../lib/format';
+import { resolveImage } from '../../lib/images';
+import { seo, settings } from '../../lib/site';
+import { productSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  const seen = new Set<string>();
+  return products
+    .filter((p) => {
+      const s = productSlug(p);
+      if (seen.has(s)) {
+        console.warn(`[produk] slug ganda "${s}" — produk "${p.data.nama}" dilewati. Ubah slug di admin.`);
+        return false;
+      }
+      seen.add(s);
+      return true;
+    })
+    .map((product) => ({ params: { slug: productSlug(product) }, props: { product, all: products } }));
+}
+
+interface Props {
+  product: Produk;
+  all: Produk[];
+}
+const { product, all } = Astro.props;
+const d = product.data;
+const site = Astro.site!;
+const url = new URL(productUrl(product), site).href;
+const { Content } = await render(product);
+const price = priceLabel(d.harga, d.satuan, d.labelHarga);
+
+const photos = [d.foto, ...d.galeri].filter(Boolean);
+const schemaImages = (
+  await Promise.all(
+    photos.map(async (p) => {
+      const meta = resolveImage(p);
+      return meta ? new URL((await getImage({ src: meta, width: 1200, format: 'jpg' })).src, site).href : undefined;
+    }),
+  )
+).filter((x): x is string => !!x);
+
+const city = settings.address.city;
+const hasCity = d.nama.toLowerCase().includes(city.toLowerCase());
+const title = d.seoTitle || `${d.nama}${hasCity ? '' : ` ${city}`}${d.harga ? ` – ${rupiah(d.harga)}/${d.satuan}` : ''} | ${seo.titleSuffix}`;
+const description =
+  d.seoDescription ||
+  `${d.ringkasan || d.nama} ${d.harga ? `Harga ${rupiah(d.harga)} per ${d.satuan}.` : ''} Pesan ${d.nama.toLowerCase()} di ${city} via WhatsApp — ${settings.businessName}.`
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const schemas = [
+  productSchema(site, {
+    name: d.nama,
+    description: d.ringkasan || description,
+    url,
+    images: schemaImages,
+    category: d.kategori,
+    price: d.harga,
+    status: d.status,
+    sku: `RFF-${productSlug(product).toUpperCase()}`,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: new URL('/', site).href },
+    { name: 'Produk', url: new URL('/produk/', site).href },
+    { name: d.nama, url },
+  ]),
+];
+
+const related = [...all.filter((p) => p.id !== product.id && p.data.kategori === d.kategori), ...all.filter((p) => p.id !== product.id && p.data.kategori !== d.kategori)].slice(0, 3);
+const statusStyle = {
+  Tersedia: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+  'Stok Terbatas': 'bg-amber-50 text-amber-800 ring-amber-600/25',
+  Habis: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+}[d.status];
+---
+
+<BaseLayout title={title} description={description} image={d.foto} imageAlt={d.nama} ogType="product" schemas={schemas}>
+  <div class="container-x pt-6 pb-16 sm:pt-8">
+    <nav aria-label="Breadcrumb" class="mb-6 overflow-x-auto text-sm whitespace-nowrap text-muted">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-primary">Beranda</a></li>
+        <li aria-hidden="true"><Icon name="chevron-right" size={14} /></li>
+        <li><a href="/produk/" class="hover:text-primary">Produk</a></li>
+        <li aria-hidden="true"><Icon name="chevron-right" size={14} /></li>
+        <li aria-current="page" class="truncate font-medium text-ink">{d.nama}</li>
+      </ol>
+    </nav>
+
+    <article class="grid gap-8 lg:grid-cols-2 lg:gap-14">
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <Img
+          src={d.foto}
+          alt={`${d.nama} – ${settings.businessName} ${city}`}
+          priority
+          aspect="4 / 3"
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          class="w-full rounded-card-lg object-cover shadow-lift"
+        />
+        {
+          d.galeri.length > 0 && (
+            <ul class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
+              {d.galeri.map((g, i) => (
+                <li>
+                  <Img src={g} alt={`${d.nama} – foto ${i + 2}`} aspect="1 / 1" widths={[200, 320]} sizes="(min-width: 640px) 140px, 30vw" class="w-full rounded-card object-cover" />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold tracking-wide text-primary uppercase">{d.kategori}</span>
+          <span class:list={['rounded-full px-3 py-1 text-xs font-semibold ring-1', statusStyle]}>{d.status}</span>
+        </div>
+        <h1 class="mt-4 text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">{d.nama}</h1>
+        {d.ringkasan && <p class="mt-4 text-lg leading-relaxed text-muted">{d.ringkasan}</p>}
+
+        <div class="mt-6 rounded-card-lg border border-line bg-surface p-5 shadow-soft sm:p-6">
+          <p class="flex flex-wrap items-baseline gap-x-2">
+            {price.prefix && <span class="text-sm text-muted">{price.prefix}</span>}
+            <span class="text-4xl font-extrabold text-ink">{price.price}</span>
+            {price.unit && <span class="text-muted">{price.unit}</span>}
+          </p>
+          <p class="mt-2 text-sm text-muted">Harga dapat berubah sewaktu-waktu. Konfirmasi harga & ketersediaan lewat WhatsApp.</p>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <WhatsAppButton product={d} class="flex-1 py-3.5 text-base" />
+            <a href="/produk/" class="btn btn-outline">
+              <Icon name="arrow-left" size={20} /> Produk lain
+            </a>
+          </div>
+          <ul class="mt-5 grid gap-2 border-t border-line pt-5 text-sm text-ink/80 sm:grid-cols-2">
+            <li class="flex items-center gap-2"><Icon name="truk" size={18} class="text-primary" /> Antar se-{city}</li>
+            <li class="flex items-center gap-2"><Icon name="ayam" size={18} class="text-primary" /> Ayam kampung asli</li>
+            <li class="flex items-center gap-2"><Icon name="perisai" size={18} class="text-primary" /> Halal & higienis</li>
+            <li class="flex items-center gap-2"><Icon name="chat" size={18} class="text-primary" /> Pesan mudah via WA</li>
+          </ul>
+        </div>
+
+        <div class="prose-rff mt-8">
+          <h2>Tentang {d.nama}</h2>
+          <Content />
+        </div>
+      </div>
+    </article>
+
+    {
+      related.length > 0 && (
+        <section class="mt-20" aria-labelledby="related-title">
+          <h2 id="related-title" class="mb-8 text-2xl font-bold sm:text-3xl">
+            Produk Lain dari {settings.shortName}
+          </h2>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

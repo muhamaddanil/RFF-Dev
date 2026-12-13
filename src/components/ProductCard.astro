@@ -1,0 +1,60 @@
+---
+import Img from './Img.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import Icon from './Icon.astro';
+import { priceLabel } from '../lib/format';
+import { productUrl, type Produk } from '../lib/content';
+
+interface Props {
+  product: Produk;
+  headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
+}
+const { product, headingLevel = 'h3', priority = false } = Astro.props;
+const d = product.data;
+const url = productUrl(product);
+const price = priceLabel(d.harga, d.satuan, d.labelHarga);
+const Heading = headingLevel;
+const statusStyle = {
+  Tersedia: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+  'Stok Terbatas': 'bg-amber-50 text-amber-800 ring-amber-600/25',
+  Habis: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+}[d.status];
+---
+
+<article class="group card reveal flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-lift" data-kategori={d.kategori}>
+  <a href={url} class="relative block overflow-hidden" tabindex="-1" aria-hidden="true">
+    <Img
+      src={d.foto}
+      alt={`${d.nama} – ${d.kategori.toLowerCase()} Kendari`}
+      aspect="4 / 3"
+      class:list={['w-full object-cover transition duration-500 group-hover:scale-[1.04]', d.status === 'Habis' && 'grayscale-[60%]']}
+      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+      widths={[360, 540, 720]}
+      priority={priority}
+    />
+    <span class:list={['absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold ring-1 backdrop-blur-sm', statusStyle]}>
+      {d.status}
+    </span>
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-xs font-semibold tracking-wider text-primary uppercase">{d.kategori}</p>
+    <Heading class="mt-1.5 font-display text-xl leading-snug font-bold">
+      <a href={url} class="hover:text-primary">{d.nama}</a>
+    </Heading>
+    {d.ringkasan && <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{d.ringkasan}</p>}
+    <div class="mt-auto pt-5">
+      <p class="flex flex-wrap items-baseline gap-x-1.5">
+        {price.prefix && <span class="text-xs text-muted">{price.prefix}</span>}
+        <span class="text-2xl font-extrabold text-ink">{price.price}</span>
+        {price.unit && <span class="text-sm text-muted">{price.unit}</span>}
+      </p>
+      <div class="mt-4 flex gap-2">
+        <WhatsAppButton product={d} class="flex-1 px-3 text-sm" />
+        <a href={url} class="btn btn-outline aspect-square px-0" aria-label={`Lihat detail ${d.nama}`}>
+          <Icon name="arrow-right" size={20} />
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

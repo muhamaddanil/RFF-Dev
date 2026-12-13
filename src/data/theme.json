@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "primary": "#6B21A8",
+    "secondary": "#A855F7",
+    "accent": "#F59E0B",
+    "background": "#FAF7F2",
+    "surface": "#FFFFFF",
+    "text": "#1F1A2E",
+    "muted": "#6B6478",
+    "whatsapp": "#25D366"
+  },
+  "fontBody": "Plus Jakarta Sans",
+  "fontHeading": "Playfair Display",
+  "radius": "lg"
+}

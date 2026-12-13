@@ -1,0 +1,43 @@
+{
+  "siteUrl": "https://radhwa-farm.pages.dev",
+  "businessName": "RFF – Radhwa Family Farm",
+  "shortName": "RFF",
+  "tagline": "Ayam Kampung Asli, Sehat & Segar dari Kendari",
+  "logo": "",
+  "favicon": "",
+  "ownerName": "Pak Sirjon",
+  "whatsapp": "081140002003",
+  "waTemplate": "Halo {pemilik}, saya mau pesan *{produk}* ({harga}) dari website RFF. Apakah masih tersedia?",
+  "waTemplateHabis": "Halo {pemilik}, apakah *{produk}* sudah tersedia lagi? Saya lihat di website RFF.",
+  "waGeneralMessage": "Halo {pemilik}, saya mau tanya-tanya soal produk RFF – Radhwa Family Farm.",
+  "address": {
+    "street": "Jln. Pelita, Tawang Alun, Lepo-Lepo",
+    "city": "Kendari",
+    "region": "Sulawesi Tenggara",
+    "postalCode": "",
+    "country": "ID"
+  },
+  "geo": {
+    "lat": -4.0244,
+    "lng": 122.5148
+  },
+  "mapsLink": "",
+  "openingHours": [
+    {
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:00",
+      "closes": "18:00"
+    },
+    {
+      "days": ["Sunday"],
+      "opens": "08:00",
+      "closes": "15:00"
+    }
+  ],
+  "deliveryArea": "Kota Kendari dan sekitarnya",
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  }
+}

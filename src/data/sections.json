@@ -1,0 +1,13 @@
+{
+  "sections": [
+    { "id": "hero", "enabled": true },
+    { "id": "keunggulan", "enabled": true },
+    { "id": "produk", "enabled": true },
+    { "id": "tentang", "enabled": true },
+    { "id": "cara-pesan", "enabled": true },
+    { "id": "testimoni", "enabled": true },
+    { "id": "galeri", "enabled": true },
+    { "id": "faq", "enabled": true },
+    { "id": "lokasi", "enabled": true }
+  ]
+}

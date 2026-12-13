@@ -1,0 +1,91 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { settings, fullAddress, socialLinks, isSectionEnabled } from '../lib/site';
+import { generalWaLink, displayPhone } from '../lib/whatsapp';
+import { formatDays } from '../lib/format';
+
+const year = new Date().getFullYear();
+const iconFor = (name: string) => name.toLowerCase();
+---
+
+<footer id="kontak" class="relative mt-8 overflow-hidden bg-primary-dark text-white">
+  <div class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-secondary/25 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+
+  <div class="container-x relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+    <div class="lg:col-span-1">
+      <Logo inverted />
+      {settings.tagline && <p class="mt-4 text-sm leading-relaxed text-white/75">{settings.tagline}</p>}
+      {
+        socialLinks.length > 0 && (
+          <ul class="mt-5 flex gap-2" aria-label="Media sosial">
+            {socialLinks.map((s) => (
+              <li>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener me"
+                  class="grid size-11 place-items-center rounded-full bg-white/10 transition hover:bg-white/20"
+                  aria-label={`${s.name} ${settings.businessName}`}
+                >
+                  <Icon name={iconFor(s.name)} size={20} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div>
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">Kontak</h2>
+      <ul class="mt-4 space-y-3 text-sm text-white/85">
+        <li class="flex gap-3">
+          <Icon name="pin" size={18} class="mt-0.5 shrink-0 text-accent" />
+          <address class="not-italic">{fullAddress}</address>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="whatsapp" size={18} class="mt-0.5 shrink-0 text-accent" />
+          <a href={generalWaLink()} target="_blank" rel="noopener" class="hover:text-white hover:underline" data-wa="footer">
+            {displayPhone(settings.whatsapp)}{settings.ownerName && ` (${settings.ownerName})`}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">Jam Buka</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/85">
+        {
+          settings.openingHours.map((h) => (
+            <li class="flex gap-3">
+              <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-accent" />
+              <span>
+                {formatDays(h.days)}: {h.opens} – {h.closes} WITA
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav aria-label="Tautan footer">
+      <h2 class="font-sans text-sm font-semibold tracking-wider text-accent uppercase">Menu</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/85">
+        <li><a href="/" class="hover:text-white hover:underline">Beranda</a></li>
+        <li><a href="/produk/" class="hover:text-white hover:underline">Katalog Produk</a></li>
+        {isSectionEnabled('cara-pesan') && <li><a href="/#cara-pesan" class="hover:text-white hover:underline">Cara Pesan</a></li>}
+        {isSectionEnabled('faq') && <li><a href="/#faq" class="hover:text-white hover:underline">FAQ</a></li>}
+        {isSectionEnabled('lokasi') && <li><a href="/#lokasi" class="hover:text-white hover:underline">Lokasi</a></li>}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="relative border-t border-white/10">
+    <div class="container-x flex flex-col gap-2 py-6 pb-24 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+      <p>&copy; {year} {settings.businessName}. Hak cipta dilindungi.</p>
+      <p>Peternakan ayam kampung di {settings.address.city}, {settings.address.region}.</p>
+    </div>
+  </div>
+</footer>

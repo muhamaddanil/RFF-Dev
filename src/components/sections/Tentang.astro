@@ -1,0 +1,48 @@
+---
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { home, settings } from '../../lib/site';
+import { paragraphs } from '../../lib/format';
+
+const t = home.tentang;
+---
+
+<section id="tentang" class="section" aria-labelledby="tentang-title">
+  <div class="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="reveal relative order-last lg:order-first">
+      <Img
+        src={t.image}
+        alt={t.imageAlt || `Peternakan ${settings.businessName}`}
+        aspect="4 / 3"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 540px, 100vw"
+        class="w-full rounded-card-lg object-cover shadow-lift"
+      />
+      <div class="absolute -right-2 -bottom-6 hidden rounded-card bg-primary px-5 py-4 text-white shadow-lift sm:block">
+        <p class="font-display text-2xl font-bold">{settings.shortName}</p>
+        <p class="text-xs text-white/80">Usaha keluarga · {settings.address.city}</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow mb-4">Tentang Kami</p>
+      <h2 id="tentang-title" class="text-3xl leading-tight font-bold sm:text-4xl">{t.title}</h2>
+      <div class="prose-rff mt-5">
+        {paragraphs(t.body).map((p) => <p>{p}</p>)}
+      </div>
+      {
+        t.points.length > 0 && (
+          <ul class="mt-6 space-y-3">
+            {t.points.map((p) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-ink">
+                  <Icon name="check" size={14} strokeWidth={3} />
+                </span>
+                <span class="font-medium text-ink">{p}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>

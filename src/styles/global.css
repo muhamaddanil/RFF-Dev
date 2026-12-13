@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/*
+ * Warna, font & radius TIDAK ditulis di sini: nilainya berasal dari
+ * src/data/theme.json (diubah lewat admin) dan disuntikkan sebagai CSS variables
+ * di <head> oleh BaseLayout. Tailwind memetakan variabel tersebut ke kelas utilitas
+ * seperti bg-primary, text-ink, rounded-card, font-display.
+ */
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-primary-dark: color-mix(in oklab, var(--c-primary) 78%, black);
+  --color-primary-soft: color-mix(in oklab, var(--c-primary) 9%, var(--c-bg));
+  --color-secondary: var(--c-secondary);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: color-mix(in oklab, var(--c-accent) 18%, var(--c-bg));
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-whatsapp: var(--c-whatsapp);
+  --color-line: color-mix(in oklab, var(--c-text) 10%, transparent);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+
+  --radius-card: var(--radius);
+  --radius-card-lg: calc(var(--radius) * 1.6);
+  --radius-btn: min(var(--radius), 999px);
+
+  --shadow-soft: 0 1px 2px rgb(30 10 60 / 0.04), 0 8px 24px -6px rgb(60 20 110 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(30 10 60 / 0.05), 0 18px 40px -12px rgb(60 20 110 / 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: color-mix(in oklab, var(--c-secondary) 35%, transparent); }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-16 sm:py-20 lg:py-24; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-3 text-[0.95rem] font-semibold
+      transition duration-200 ease-out select-none;
+    min-height: 44px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { @apply bg-primary text-white shadow-soft hover:bg-primary-dark hover:shadow-lift; }
+  .btn-accent { @apply bg-accent text-ink shadow-soft hover:brightness-95 hover:shadow-lift; }
+  .btn-outline { @apply border border-primary/30 bg-surface/70 text-primary hover:border-primary hover:bg-primary-soft; }
+  .btn-ghost { @apply text-primary hover:bg-primary-soft; }
+
+  .card { @apply rounded-card-lg border border-line bg-surface shadow-soft; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold tracking-wide text-primary uppercase; }
+
+  .prose-rff { @apply text-[1.02rem] leading-relaxed text-ink/85; }
+  .prose-rff p { @apply my-4; }
+  .prose-rff h2 { @apply mt-8 mb-3 text-2xl font-bold; }
+  .prose-rff h3 { @apply mt-6 mb-2 text-xl font-bold; }
+  .prose-rff ul { @apply my-4 space-y-2 pl-0; }
+  .prose-rff ul li { @apply relative pl-7; }
+  .prose-rff ul li::before {
+    content: '';
+    @apply absolute top-[0.6em] left-1 size-2.5 rounded-full bg-accent;
+  }
+  .prose-rff ol { @apply my-4 list-decimal space-y-2 pl-6; }
+  .prose-rff strong { @apply font-semibold text-ink; }
+  .prose-rff a { @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary; }
+}
+
+/* Animasi halus saat discroll — hanya aktif bila JS menyala & pengguna tidak memilih "kurangi gerakan". */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  html.js .reveal.is-visible { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+html:not(.js) .js-only { display: none !important; }

@@ -1,0 +1,32 @@
+# Header keamanan & cache untuk Cloudflare Pages (juga dibaca Netlify).
+# Dokumentasi: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+# Aset ber-hash dari build (CSS, JS, font, gambar teroptimasi) → cache 1 tahun
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Ikon & manifest → cache 1 hari
+/icon-*
+  Cache-Control: public, max-age=86400
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+# Admin panel: jangan diindeks, CSP khusus untuk Sveltia CMS (GitHub API & Worker auth)
+/admin/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://*.githubusercontent.com https://github.com https://*.workers.dev https://www.githubstatus.com; frame-src 'self' blob: https://www.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+
+/sitemap*
+  Cache-Control: public, max-age=3600

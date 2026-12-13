@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { generalWaLink } from '../lib/whatsapp';
+import { settings } from '../lib/site';
+---
+
+<a
+  href={generalWaLink()}
+  target="_blank"
+  rel="noopener"
+  class="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-whatsapp p-3.5 text-white shadow-lift transition hover:scale-105 sm:right-6 sm:bottom-6"
+  aria-label={`Chat WhatsApp ${settings.ownerName || settings.businessName}`}
+  data-wa="floating"
+>
+  <span class="absolute inset-0 -z-10 animate-ping rounded-full bg-whatsapp opacity-25 motion-reduce:hidden" aria-hidden="true"></span>
+  <Icon name="whatsapp" size={30} strokeWidth={2} />
+</a>

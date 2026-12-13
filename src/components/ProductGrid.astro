@@ -1,0 +1,59 @@
+---
+import ProductCard from './ProductCard.astro';
+import { usedCategories, type Produk } from '../lib/content';
+
+interface Props {
+  products: Produk[];
+  headingLevel?: 'h2' | 'h3';
+  filter?: boolean;
+  label?: string;
+}
+const { products, headingLevel = 'h3', filter = true, label = 'Filter kategori produk' } = Astro.props;
+const categories = usedCategories(products);
+const showFilter = filter && categories.length > 1;
+---
+
+<div data-filter-root>
+  {
+    showFilter && (
+      <div class="js-only reveal mb-8 flex snap-x gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center" role="group" aria-label={label}>
+        {['Semua', ...categories].map((k, i) => (
+          <button
+            type="button"
+            data-filter={k}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="shrink-0 snap-start rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink/80 transition hover:border-primary/40 hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {products.map((p) => <ProductCard product={p} headingLevel={headingLevel} />)}
+  </div>
+  <p class="hidden py-10 text-center text-muted" data-empty>Belum ada produk di kategori ini.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = root.querySelectorAll<HTMLElement>('[data-kategori]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const show = k === 'Semua' || card.dataset.kategori === k;
+          card.hidden = !show;
+          card.classList.add('is-visible');
+          if (show) shown++;
+        });
+        empty?.classList.toggle('hidden', shown > 0);
+      }),
+    );
+  });
+</script>

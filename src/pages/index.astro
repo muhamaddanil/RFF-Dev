@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Keunggulan from '../components/sections/Keunggulan.astro';
+import ProdukUnggulan from '../components/sections/ProdukUnggulan.astro';
+import Tentang from '../components/sections/Tentang.astro';
+import CaraPesan from '../components/sections/CaraPesan.astro';
+import Testimoni from '../components/sections/Testimoni.astro';
+import Galeri from '../components/sections/Galeri.astro';
+import Faq from '../components/sections/Faq.astro';
+import Lokasi from '../components/sections/Lokasi.astro';
+import { sections, seo, home, settings } from '../lib/site';
+import { getFaqs, getFeaturedProducts, productUrl } from '../lib/content';
+import { faqSchema, itemListSchema } from '../lib/schema';
+
+const active = sections.filter((s) => s.enabled);
+const site = Astro.site!;
+
+const schemas: unknown[] = [];
+if (active.some((s) => s.id === 'faq')) {
+  const faqs = await getFaqs();
+  if (faqs.length) schemas.push(faqSchema(faqs.map((f) => ({ q: f.data.pertanyaan, a: f.data.jawaban }))));
+}
+if (active.some((s) => s.id === 'produk')) {
+  const featured = await getFeaturedProducts();
+  schemas.push(itemListSchema(featured.map((p) => ({ name: p.data.nama, url: new URL(productUrl(p), site).href }))));
+}
+
+const heroFirst = active[0]?.id === 'hero';
+---
+
+<BaseLayout title={seo.homeTitle} description={seo.homeDescription} image={home.hero.image} imageAlt={home.hero.imageAlt} schemas={schemas}>
+  {
+    /* Satu H1 per halaman: jika Hero dimatikan / tidak di urutan pertama, H1 disediakan untuk pembaca layar & mesin pencari. */
+    !heroFirst && (
+      <h1 class="sr-only">
+        {home.hero.title} – {settings.businessName}
+      </h1>
+    )
+  }
+  {
+    active.map((s, i) => {
+      switch (s.id) {
+        case 'hero':
+          return <Hero isFirst={i === 0} />;
+        case 'keunggulan':
+          return <Keunggulan />;
+        case 'produk':
+          return <ProdukUnggulan />;
+        case 'tentang':
+          return <Tentang />;
+        case 'cara-pesan':
+          return <CaraPesan />;
+        case 'testimoni':
+          return <Testimoni />;
+        case 'galeri':
+          return <Galeri />;
+        case 'faq':
+          return <Faq />;
+        case 'lokasi':
+          return <Lokasi />;
+      }
+    })
+  }
+</BaseLayout>

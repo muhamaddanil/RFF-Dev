@@ -1,0 +1,61 @@
+---
+/**
+ * Gambar teroptimasi: AVIF/WebP + beberapa ukuran (srcset), lazy-load,
+ * width/height eksplisit (mencegah layout bergeser). Path diambil dari konten CMS.
+ */
+import { Picture } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+import Icon from './Icon.astro';
+
+interface Props {
+  src?: string;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  priority?: boolean;
+  aspect?: string;
+}
+const {
+  src,
+  alt,
+  widths = [400, 640, 960, 1280],
+  sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+  class: className = '',
+  priority = false,
+  aspect,
+} = Astro.props;
+
+const meta = resolveImage(src);
+const isRemote = !!src && /^https?:\/\//.test(src);
+const usableWidths = meta ? widths.filter((w) => w <= meta.width).concat(meta.width < Math.max(...widths) ? [meta.width] : []) : [];
+const style = aspect ? `aspect-ratio:${aspect}` : undefined;
+---
+
+{
+  meta ? (
+    <Picture
+      src={meta}
+      alt={alt}
+      widths={[...new Set(usableWidths)]}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      class={className}
+      style={style}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : undefined}
+    />
+  ) : isRemote ? (
+    <img src={src} alt={alt} class={className} style={style} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <div
+      class:list={['flex items-center justify-center bg-gradient-to-br from-primary-soft to-accent-soft text-primary/50', className]}
+      style={style}
+      role="img"
+      aria-label={alt}
+    >
+      <Icon name="ayam" size={56} strokeWidth={1.4} />
+    </div>
+  )
+}

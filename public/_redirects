@@ -1,0 +1,8 @@
+# Redirect sederhana (Cloudflare Pages / Netlify).
+# Catatan: redirect www ↔ non-www TIDAK bisa di sini — atur di Cloudflare
+# (Rules → Redirect Rules). Lihat README.md bagian Domain.
+/products       /produk/         301
+/products/*     /produk/:splat   301
+/product/*      /produk/:splat   301
+/katalog        /produk/         301
+/home           /                301

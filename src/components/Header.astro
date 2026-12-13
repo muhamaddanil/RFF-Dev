@@ -1,0 +1,104 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { isSectionEnabled } from '../lib/site';
+import { generalWaLink } from '../lib/whatsapp';
+import { getTestimonials, getFaqs } from '../lib/content';
+
+const hasTestimonials = (await getTestimonials()).length > 0;
+const hasFaqs = (await getFaqs()).length > 0;
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/produk/', label: 'Produk', show: true },
+  { href: '/#tentang', label: 'Tentang', show: isSectionEnabled('tentang') },
+  { href: '/#testimoni', label: 'Testimoni', show: isSectionEnabled('testimoni') && hasTestimonials },
+  { href: '/#faq', label: 'FAQ', show: isSectionEnabled('faq') && hasFaqs },
+  { href: isSectionEnabled('lokasi') ? '/#lokasi' : '#kontak', label: 'Kontak', show: true },
+].filter((l) => l.show);
+const isActive = (href: string) => href === '/produk/' && path.startsWith('/produk');
+---
+
+<header class="sticky top-0 z-50 border-b border-line/60 bg-bg/75 backdrop-blur-md supports-[backdrop-filter]:bg-bg/65">
+  <div class="container-x flex h-[4.5rem] items-center justify-between gap-4">
+    <a href="/" class="shrink-0 rounded-card">
+      <Logo />
+    </a>
+
+    <nav aria-label="Menu utama" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class:list={[
+                  'rounded-full px-4 py-2 text-[0.95rem] font-medium transition hover:bg-primary-soft hover:text-primary',
+                  isActive(l.href) ? 'bg-primary-soft text-primary' : 'text-ink/80',
+                ]}
+                aria-current={isActive(l.href) ? 'page' : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={generalWaLink()} target="_blank" rel="noopener" class="btn btn-primary hidden px-4 py-2.5 sm:inline-flex" data-wa="header">
+        <Icon name="whatsapp" size={20} />
+        <span>Pesan via WA</span>
+      </a>
+      <button
+        type="button"
+        class="js-only inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-primary-soft lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="sr-only">Buka menu</span>
+        <Icon name="menu" class="menu-open" />
+        <Icon name="close" class="menu-close hidden" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Menu seluler" class="hidden border-t border-line/60 bg-bg/95 lg:hidden" data-menu>
+    <ul class="container-x flex flex-col gap-1 py-4">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="flex items-center justify-between rounded-card px-4 py-3 text-base font-medium text-ink hover:bg-primary-soft hover:text-primary">
+              {l.label}
+              <Icon name="chevron-right" size={18} class="text-muted" />
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2">
+        <a href={generalWaLink()} target="_blank" rel="noopener" class="btn btn-primary w-full" data-wa="menu">
+          <Icon name="whatsapp" size={20} /> Pesan via WhatsApp
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      btn.querySelector('.menu-open')?.classList.toggle('hidden', open);
+      btn.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+      btn.querySelector('.sr-only')!.textContent = open ? 'Tutup menu' : 'Buka menu';
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  }
+</script>
